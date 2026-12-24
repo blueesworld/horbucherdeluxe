@@ -331,36 +331,39 @@ const mix=(a,n)=>a.map((x,k)=>[Math.abs(Math.sin(n*97+k*13.7)*1e4)%1,x]).sort((p
 const T2=['Am nächsten Morgen','Gegen Mittag','Am Nachmittag','Kurz vor Sonnenuntergang','Am späten Abend','Zwei Tage später','Am Wochenende','Eine Woche darauf','In der Morgendämmerung','Nach Einbruch der Dunkelheit','Mitten in der Nacht','Am frühen Vormittag'];
 const A3=['überprüft {h} die letzten Notizen noch einmal','legt {h} eine Pause ein und ordnet die Gedanken','sucht {h} nach einem Detail, das bisher übersehen wurde','führt {h} ein kurzes Gespräch mit einer Zeugin','vergleicht {h} zwei widersprüchliche Berichte','kehrt {h} an den Ausgangspunkt zurück'];
 function mk(l,gi,i,au){
- const [t,hook]=l.split('|'),h=H[(i*3+gi)%10],p=P[(i*7+gi)%10],s=G[gi][2],a=mix(A,i+1),o=mix(O,i+2),d=mix(D,i+3),e=mix(E,i+4),b=mix(A2,i+5),q=mix(R,i+6),r=mix(A3,i+7),n=x=>x.replaceAll('{h}',h);
- const ol=o.length;
- const mid=T2.slice(0,10+i%3).map((z,k)=>{
-  const pick=idx=>o[(k*9+i*3+idx)%ol];
-  return[
-   `${z} ${n(a[k%a.length])}.`,
-   pick(0),pick(1),pick(2),
-   ...(k===1?[s[0]]:k===5?[s[1]]:[]),
-   n(d[k%d.length]),n(q[k%q.length]),
-   pick(3),pick(4),
-   `Danach ${n(b[k%b.length])}.`,
-   pick(5),pick(6),
-   `Später ${n(r[k%r.length])}.`,
-   pick(7),pick(8),
-   n(e[k%e.length])
-  ];
- });
+ const parts=l.split('|'),t=parts[0]||'Hörbuch',hook=parts[1]||'Eine neue Geschichte beginnt.';
+ const g=G[gi%G.length],h=H[(i*3+gi)%H.length],p=P[(i*7+gi)%P.length],s=g[2];
+ const a=mix(A,i+1),o=mix(O,i+2),d=mix(D,i+3),e=mix(E,i+4),b=mix(A2,i+5),r=mix(A3,i+7),q=mix(R,i+6),n=x=>String(x).split('{h}').join(h);
+ const ol=o.length||1;
+ const mid=T2.slice(0,10+i%3).map((z,k)=>[
+  `${z} ${n(a[k%a.length])}.`,
+  o[(k*9+i*3)%ol],o[(k*9+i*3+1)%ol],o[(k*9+i*3+2)%ol],
+  ...(k===1?[s[0]]:k===5?[s[1]]:[]),
+  n(d[k%d.length]),n(q[k%q.length]),
+  o[(k*9+i*3+3)%ol],o[(k*9+i*3+4)%ol],
+  `Danach ${n(b[k%b.length])}.`,
+  o[(k*9+i*3+5)%ol],o[(k*9+i*3+6)%ol],
+  `Später ${n(r[k%r.length])}.`,
+  o[(k*9+i*3+7)%ol],o[(k*9+i*3+8)%ol],
+  n(e[k%e.length])
+ ]);
  const ch=[
   [`${t}, von ${au}.`,hook,`Für ${h} beginnt alles an einem stillen Abend in ${p}.`,'Was zunächst wie eine Kleinigkeit wirkt, lässt bald niemanden mehr los.',o[i%ol],o[(i+11)%ol]],
   ...mid,
   [s[2],o[(i+23)%ol],`Als ${h} viel später durch ${p} geht, sieht alles ein wenig anders aus.`,o[(i+37)%ol],`Ende der Geschichte: ${t}.`]
  ];
- return{id:i,t,a:au,gi,hook,ch,min:Math.max(8,Math.round(ch.flat().join(' ').split(' ').length/130))};
+ return{id:i,t,a:au,gi:gi%G.length,hook,ch,min:Math.max(8,Math.round(ch.flat().join(' ').split(' ').length/130))};
 }
 const B=G.flatMap((g,gi)=>g[3].split('\n').map((l,j)=>mk(l,gi,gi*10+j,VN[j]+' '+NN[(j+gi*3)%10]))).concat(NEU.map((l,gi)=>mk(l,gi,100+gi,l.split('|')[2])));
 let uid=0;const cover=b=>{const id='c'+(++uid),h=(b.id*137)%360;return`<svg class="cover" viewBox="0 0 88 120"><linearGradient id="${id}" gradientTransform="rotate(${b.id*47%90})"><stop stop-color="hsl(${h},70%,45%)"/><stop offset="1" stop-color="hsl(${(h+70)%360},65%,16%)"/></linearGradient><rect width="88" height="120" fill="url(#${id})"/><circle cx="${10+b.id*23%70}" cy="${10+b.id*31%100}" r="${24+b.id%5*7}" fill="#fff" opacity=".13"/><path transform="translate(20 36) scale(2)" d="${G[b.gi][1]}" fill="none" stroke="#fff" stroke-width="1.5"/></svg>`};
 // Speicher
 const KEY='hoerbuecherDeluxe',day=(d=new Date())=>d.toLocaleDateString('sv');
-let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let memStore='';
+const readStore=()=>{try{return localStorage.getItem(KEY)}catch(e){return memStore}};
+const writeStore=v=>{memStore=v;try{localStorage.setItem(KEY,v)}catch(e){}};
+let S=null;try{const raw=readStore();if(raw)S=JSON.parse(raw)}catch(e){}
+const save=()=>{try{writeStore(JSON.stringify(S))}catch(e){}};
+addEventListener('error',ev=>{const el=$('#toast');if(el){el.textContent='Hinweis: '+(ev.message||'Fehler beim Laden');el.hidden=false}});
 const fresh=()=>({name:'',voice:'m',firstOpenedDate:day(),days:{},prog:{},done:[],genre:{},rate:1});
 let isNew=!S;S=Object.assign(fresh(),S);
 // Ansichten
@@ -466,9 +469,9 @@ function pickSuggestion(){
  return list[idx];
 }
 function showToast(msg,tag,body){
- $('#toast').textContent=msg;
- $('#toast').hidden=false;
- try{if(Notification.permission==='granted')new Notification('HörbücherDeluxe',{body:body||msg,tag})}catch(e){}
+ const el=$('#toast');if(!el)return;
+ el.textContent=msg;el.hidden=false;
+ try{if(typeof Notification!=='undefined'&&Notification.permission==='granted')new Notification('HörbücherDeluxe',{body:body||msg,tag})}catch(e){}
 }
 function nudge(){
  S.lastRemind=Date.now();save();
@@ -497,7 +500,7 @@ function calendar(){
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.id==='toast')t.hidden=true;
- if(t.id==='remind'){S.remind=!S.remind;const now=Date.now();S.lastRemind=now;S.lastSuggest=now;save();try{if(S.remind)Notification.requestPermission()}catch(e){}profile()}
+ if(t.id==='remind'){S.remind=!S.remind;const now=Date.now();S.lastRemind=now;S.lastSuggest=now;save();try{if(S.remind&&typeof Notification!=='undefined')Notification.requestPermission()}catch(e){}profile()}
  if(t.id==='cal')calendar();
  if(t.dataset.id)open(+t.dataset.id);
  if(t.dataset.f){filter=+t.dataset.f;home()}
