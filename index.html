@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HörbücherDeluxe">
+<title>HörbücherDeluxe</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:linear-gradient(#070b14,#0d1526) fixed;min-height:100vh}
+#sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#sky i{position:absolute;width:90vmax;height:60vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);animation:drift 26s ease-in-out infinite alternate;will-change:transform}
+#sky b{position:absolute;width:2px;height:2px;border-radius:50%;background:#cfe0ff}
+@keyframes drift{to{transform:translate(18vw,10vh) scale(1.2)}}
+main{max-width:1000px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px 330px}
+h1{font-size:1.9rem;letter-spacing:-.02em;margin-bottom:14px}
+h2{font-size:1.25rem;margin:24px 0 12px}
+.mut{color:#b9c3d6}
+button,input,select{font:inherit;color:#fff;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.g{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 40%,rgba(37,99,235,.14));-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset -2px -2px 10px rgba(96,165,250,.25),inset 2px 0 6px rgba(167,139,250,.14),0 18px 40px rgba(0,0,0,.45)}
+.lg .g{backdrop-filter:blur(22px) saturate(190%) url(#liquid-glass)}
+.panel{border-radius:24px;padding:18px}
+.field{width:100%;min-height:52px;padding:0 18px;border-radius:16px;background:rgba(10,18,36,.75);border:1px solid #3a4a6b;cursor:text}
+.btn{min-height:48px;padding:0 20px;border-radius:99px;background:rgba(255,255,255,.1)}
+.btn.on,.primary{background:#2563eb;box-shadow:0 6px 20px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+#pills{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+#pills .btn{flex:none}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{display:flex;gap:14px;text-align:left;padding:12px;border-radius:20px;background:linear-gradient(135deg,rgba(40,56,90,.75),rgba(13,21,38,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.18);content-visibility:auto;contain-intrinsic-size:auto 150px}
+.card h3{font-size:1.05rem;line-height:1.3}
+.card p{font-size:.9rem}
+.cover{flex:none;width:88px;height:120px;border-radius:12px;display:block}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats strong{display:block;font-size:1.8rem}
+#chart{display:flex;align-items:flex-end;gap:8px;height:190px}
+#chart div{flex:1;text-align:center;font-size:.8rem}
+#chart i{display:block;border-radius:8px 8px 3px 3px;background:linear-gradient(#60a5fa,#2563eb);margin:4px 0}
+.meter{height:10px;border-radius:9px;background:#22304d;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:#3b82f6}
+nav{position:fixed;z-index:5;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(430px,calc(100% - 24px));height:72px;padding:6px;display:flex;touch-action:none;user-select:none}
+#bar{position:absolute;inset:0;border-radius:99px}
+#pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:99px;background:linear-gradient(160deg,rgba(96,165,250,.55),rgba(37,99,235,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 10px rgba(147,197,253,.4),0 6px 20px rgba(37,99,235,.4);transition:transform .45s cubic-bezier(.3,1.45,.5,1),scale .2s}
+.lg #pill{backdrop-filter:url(#liquid-drop) saturate(200%)}
+#pill.drag{transition:scale .2s;scale:1.16;filter:brightness(1.35)}
+nav button{position:relative;flex:1;background:none;font-size:.85rem;font-weight:600;touch-action:none}
+nav svg{display:block;margin:0 auto 2px}
+#player{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(94px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));border-radius:24px;padding:12px}
+#player .row{display:flex;align-items:center;gap:8px;margin-top:6px}
+#player .btn{padding:0;min-width:48px}
+#player select{min-height:44px;flex:1;min-width:0;border-radius:12px;background:#16233f;padding:0 8px}
+#line{font-size:.95rem;max-height:3em;overflow:auto}
+#seek{width:100%;accent-color:#3b82f6;height:28px}
+#onb{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:16px;background:rgba(4,7,14,.6);overflow:auto}
+#onb .panel{width:min(440px,100%);display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="liquid-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="s"/><feDisplacementMap in="SourceGraphic" in2="s" scale="45" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="liquid-drop" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="1" seed="3" result="n"/><feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+<div id="sky"><i style="--c:#1d4ed866;left:-30vmax;top:-20vmax"></i><i style="--c:#4338ca55;right:-40vmax;top:20vh;animation-duration:34s"></i><i style="--c:#0ea5e944;left:-10vmax;bottom:-30vmax;animation-duration:42s"></i></div>
+<main>
+<section id="v0">
+<h1>HörbücherDeluxe</h1>
+<input id="q" class="field" type="search" placeholder="Titel oder Autor suchen" aria-label="Suchen">
+<div id="pills"></div>
+<p id="count" class="mut"></p>
+<div id="list" class="grid"></div>
+</section>
+<section id="v1" hidden></section>
+<section id="v2" hidden></section>
+</main>
+<div id="player" class="g" hidden>
+<strong id="pt"></strong>
+<div id="pc" class="mut"></div>
+<div id="line"></div>
+<input id="seek" type="range" min="0" aria-label="Fortschritt">
+<div class="row" style="justify-content:center">
+<button class="btn" id="prev" aria-label="Kapitel zurück">⏮</button>
+<button class="btn primary" id="play" style="min-width:96px">▶</button>
+<button class="btn" id="next" aria-label="Kapitel vor">⏭</button>
+<button class="btn" id="close" aria-label="Player schließen">✕</button>
+</div>
+<div class="row">
+<select id="rate" aria-label="Geschwindigkeit"><option value="0.75">Tempo 0,75x</option><option value="1">Tempo 1x</option><option value="1.25">Tempo 1,25x</option><option value="1.5">Tempo 1,5x</option></select>
+<select id="sleep" aria-label="Sleep-Timer"><option value="0">Sleep-Timer aus</option><option value="15">Stopp in 15 Min.</option><option value="30">Stopp in 30 Min.</option><option value="60">Stopp in 60 Min.</option></select>
+</div>
+</div>
+<nav aria-label="Hauptmenü">
+<div id="bar" class="g"></div><div id="pill"></div>
+<button><svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
+<button><svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 21V11M12 21V3M19 21v-7"/></svg>Tägliche Nutzung</button>
+<button><svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg>Profil</button>
+</nav>
+<div id="onb" hidden>
+<div class="g panel">
+<h1>Willkommen</h1>
+<p>Welche Stimme soll dir vorlesen?</p>
+<div class="two voices"></div>
+<button class="btn" id="test">Stimme testen</button>
+<label for="name">Wie heißt du?</label>
+<input id="name" class="field" maxlength="30" autocomplete="given-name" placeholder="Dein Name">
+<button class="btn primary" id="go">Los geht’s</button>
+</div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+// Genre: Name, Icon-Pfad, drei Sätze, Bücher (Titel|Aufhänger)
+const G=[
+['Krimi','M10 4a6 6 0 100 12 6 6 0 000-12zm5 11l6 6',['Die ersten Befragungen ergeben nichts als Widersprüche.','Ein vergessener Kassenzettel wirft ein neues Licht auf den Fall.','Am Ende passt jedes Detail zusammen, und das Motiv ist älter als gedacht.'],
+`Der stumme Leuchtturm|Ein Leuchtturmwärter verschwindet in einer windstillen Nacht.
+Tod im Teehaus|Ein Kritiker bricht neben seiner dritten Tasse zusammen.
+Die Akte Bernstein|Aus dem Museum fehlt ein Stein, doch die Vitrine ist verschlossen.
+Nebel über dem Hafen|Ein Frachter läuft ohne Besatzung ein.
+Das siebte Glockenspiel|Die Turmuhr schlägt nachts eine Stunde zu viel.
+Kalter Kaffee|Ein Buchhalter hinterlässt nur eine volle Tasse.
+Der Gärtner schweigt|Unter den Rosen liegt ein verrosteter Tresor.
+Letzte Haltestelle|Ein Busfahrer findet nachts einen herrenlosen Koffer.
+Die falsche Witwe|Zwei Frauen trauern um denselben Mann.
+Spuren im Mehl|In der Backstube führen Abdrücke nur hinein.`],
+['Thriller','M13 2L4 14h7l-1 8 10-13h-7z',['Plötzlich wird klar, dass jemand jeden Schritt beobachtet.','Die Zeit läuft ab, und der einzige Verbündete meldet sich nicht mehr.','Im letzten Moment gelingt es, die Falle gegen ihren Erbauer zu wenden.'],
+`Codename Eisvogel|Eine verschlüsselte Nachricht trägt das Datum von morgen.
+Die neunte Minute|Ein anonymer Anrufer stellt ein Ultimatum.
+Schattenprotokoll|Eine gelöschte Datei taucht plötzlich wieder auf.
+Ohne Rückfahrt|Ein Nachtzug hält an keinem Bahnhof mehr.
+Der zweite Schlüssel|Jemand war in der Wohnung und hat nur aufgeräumt.
+Stille Leitung|Alle Telefone der Stadt verstummen gleichzeitig.
+Rotes Signal|Ein Lotse entdeckt ein Flugzeug, das es nicht geben darf.
+Das Doppel|Eine Überwachungskamera zeigt einen perfekten Doppelgänger.
+Tiefenrausch|Ein Taucher findet eine versiegelte Kiste mit frischem Schloss.
+Zugriff verweigert|Die eigene Zugangskarte gehört plötzlich einem Fremden.`],
+['Geschichte','M4 21h16M6 21V10M12 21V10M18 21V10M3 10l9-7 9 7z',['Die Stadt lebt vom Handel, doch hinter den Toren wächst die Unruhe.','Ein Brief mit zerbrochenem Siegel verändert die Lage über Nacht.','Die Chronik verschweigt es, aber eine mutige Entscheidung rettet viele.'],
+`Die Salzstraße|Ein Fuhrmann transportiert mehr als nur Salz.
+Das Siegel der Gilde|Eine Lehrtochter fordert die Meister heraus.
+Winter der Kaufleute|Der zugefrorene Fluss legt jeden Handel lahm.
+Der Glockengießer|Die große Glocke muss bis Ostern fertig sein.
+Briefe aus der Festung|Ein Gefangener schreibt mit Ruß auf Leinen.
+Die Kartenmalerin|Eine neue Küstenlinie weckt gefährliches Interesse.
+Postkutsche nach Süden|Vier Reisende teilen sich ein Geheimnis.
+Das Jahr ohne Ernte|Ein Dorf muss über seinen letzten Vorrat entscheiden.
+Der Turmschreiber|Ein Eintrag in der Chronik soll verschwinden.
+Hanseblut|Zwei Brüder streiten um ein einziges Schiff.`],
+['Biografie','M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-8 15-8 16 0',['Die Kindheit ist bescheiden, die Neugier dafür grenzenlos.','Ein schwerer Rückschlag stellt den gesamten Lebensweg infrage.','Im Alter bleibt vor allem die Dankbarkeit für jene, die geholfen haben.'],
+`Ein Leben in Holz|Eine Tischlerin baut sich gegen alle Zweifel eine Werkstatt.
+Der Mann mit den Bienen|Ein Postbote wird mit sechzig zum Imker.
+Zwischen zwei Ufern|Ein Fährmann erzählt von vierzig Jahren am Fluss.
+Die Stimme im Radio|Eine Sprecherin überwindet ihr Stottern.
+Höhenmeter|Ein Bergführer lernt spät das Umkehren.
+Nachtschicht|Eine Krankenschwester führt heimlich Tagebuch.
+Der letzte Setzer|Ein Drucker erlebt das Ende des Bleisatzes.
+Mit leisen Tönen|Ein Klavierstimmer hört, was anderen entgeht.
+Gegen den Wind|Eine Seglerin startet mit siebzig noch einmal.
+Brot und Bücher|Ein Bäcker gründet eine Dorfbibliothek.`],
+['Klassiker','M4 5c3-2 6-1 8 1 2-2 5-3 8-1v14c-3-2-6-1-8 1-2-2-5-3-8-1z',['In der guten Stube wird viel geredet und wenig gesagt.','Ein unerwarteter Besuch bringt die alte Ordnung ins Wanken.','Mit dem Herbst kehrt Ruhe ein, und manches Herz sieht nun klarer.'],
+`Das Haus am Lindenweg|Ein Erbe stellt eine ganze Familie auf die Probe.
+Der Herr Notar|Ein versiegeltes Testament wartet seit Jahren.
+Abende in Rosental|Eine Einladung zum Tee hat Folgen.
+Die Uhr des Onkels|Ein altes Erbstück bleibt genau um Mitternacht stehen.
+Fräulein Adelheids Garten|Ein Zaunstreit endet unerwartet zärtlich.
+Der Sommergast|Ein Fremder bleibt länger als vereinbart.
+Die Geige vom Dachboden|Ein Instrument weckt vergessene Träume.
+Zwei Schwestern|Ein Ball entscheidet über zwei Lebenswege.
+Der ehrliche Krämer|Eine gefundene Börse wird zur Versuchung.
+Winterliche Heimkehr|Ein Sohn klopft nach zehn Jahren an die Tür.`],
+['Wissenschaft','M9 3h6M10 3v6L4 20h16L14 9V3',['Am Anfang steht eine schlichte Frage und sehr viel Geduld.','Die Messwerte widersprechen allem, was bisher als sicher galt.','Die Antwort ist kleiner als erhofft und öffnet doch eine neue Tür.'],
+`Das Gedächtnis der Bäume|Jahresringe erzählen von längst vergangenen Sommern.
+Reise ins Atom|Ein Forschungsteam jagt ein winziges Signal.
+Warum der Himmel leuchtet|Eine Beobachtung am Abend führt zu großen Fragen.
+Die Sprache der Wale|Unterwassermikrofone fangen ein seltsames Muster auf.
+Unter dem Mikroskop|Ein Wassertropfen wird zur ganzen Welt.
+Gletscherzeit|Ein Bohrkern bewahrt uralte Luft.
+Die Rechnung der Sterne|Eine Zahl will einfach nicht passen.
+Schlafende Samen|Ein altes Saatkorn beginnt zu keimen.
+Wie Vögel heimfinden|Ein beringter Star kommt von weit her zurück.
+Das stille Labor|Ein misslungener Versuch wird zur Entdeckung.`],
+['Abenteuer','M3 20l7-13 4 7 2-3 5 9z',['Mit leichtem Gepäck und schwerer Neugier beginnt die Reise.','Ein Sturm zerstört den Plan und zwingt zu einem gewagten Umweg.','Das wahre Ziel zeigt sich erst auf dem Weg zurück.'],
+`Die Insel im Dunst|Eine Insel erscheint auf keiner Karte.
+Floß nach Norden|Drei Freunde wagen sich auf den reißenden Strom.
+Der Pass der Adler|Nur ein schmaler Weg führt über das Gebirge.
+Karawane der Lichter|In der Wüste winkt nachts eine Laterne.
+Die Höhle von Arkun|Ein Echo antwortet mit fremden Worten.
+Ballonfahrt ins Blaue|Der Wind hat ganz eigene Pläne.
+Das Logbuch des Kapitäns|Die letzte Seite zeigt eine Schatzskizze.
+Dschungelpost|Ein Brief muss zu Fuß durch den Urwald.
+Eisbrecher|Ein Schiff sitzt im Packeis fest.
+Die vergessene Bahnlinie|Verrostete Gleise führen in ein verlassenes Tal.`],
+['Roman','M12 20S3 14 3 8.500a4.500 4.500 0 019-2 4.500 4.500 0 019 2C21 14 12 20 12 20z',['Der Alltag läuft ruhig dahin, bis eine alte Frage wieder auftaucht.','Ein ehrliches Gespräch am Küchentisch ändert mehr als erwartet.','Nicht alles wird gut, aber vieles wird endlich leichter.'],
+`Apfeljahre|Ein verwilderter Obstgarten bringt Nachbarn zusammen.
+Das Café an der Ecke|Ein Stammplatz bleibt plötzlich leer.
+Sommer auf Balkonien|Ein abgesagter Urlaub wird zum Glücksfall.
+Post für niemand|Briefe erreichen seit Wochen die falsche Adresse.
+Der Chor der Schiefen|Sieben Menschen singen gegen die Einsamkeit.
+Halbzeit|Zum fünfzigsten Geburtstag kommt ein Entschluss.
+Die Nachbarin von oben|Nächtliche Schritte führen zu einer Freundschaft.
+Ferngespräch|Vater und Tochter finden wieder Worte.
+Ein Zimmer zum Hof|Ein neuer Mieter bringt einen alten Hund mit.
+Rückenwind|Ein geerbtes Fahrrad weckt die Reiselust.`],
+['Sci-Fi','M12 3c4 3 5 8 3 13H9C7 11 8 6 12 3zM9 16l-3 5M15 16l3 5M12 9v1',['Die Bordsysteme melden Normalbetrieb, doch etwas stimmt nicht.','Ein Signal aus der Tiefe wiederholt ausgerechnet den eigenen Namen.','Die Lösung liegt nicht in der Technik, sondern im Vertrauen.'],
+`Station Morgenrot|Eine Raumstation empfängt ihren eigenen Notruf.
+Der letzte Gärtner im All|Ein Gewächshaus treibt zum Saturn.
+Echo vom Titan|Unter dem Eis klopft etwas an.
+Die Zeitschleuse|Eine Tür führt genau sieben Minuten zurück.
+Roboter Nummer Neun|Eine Haushaltsmaschine beginnt zu träumen.
+Kolonie Kepler|Die erste Ernte leuchtet im Dunkeln.
+Das Archiv der Erde|Ein Speicher bewahrt das letzte Vogellied.
+Schlaf der Reisenden|Ein Passagier erwacht hundert Jahre zu früh.
+Gläserne Monde|Ein Mond spiegelt Dinge, die noch nicht geschehen sind.
+Funkstille am Mars|Der Außenposten antwortet nur noch in Reimen.`],
+['Fantasy','M12 3l3 6 6 1-4.500 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z',['Die Alten warnen vor einer Magie, die niemand mehr beherrscht.','Ein ungleicher Gefährte bietet Hilfe an und verlangt ein Versprechen.','Der Zauber verlangt ein Opfer, doch Mut findet einen anderen Weg.'],
+`Die Laternenfee|Alle Lichter eines Tals erlöschen nacheinander.
+Der Drache im Keller|Ein kleiner Untermieter liebt Kohlen.
+Spiegelwald|Die Spiegelbilder gehen eigene Wege.
+Die Krone aus Moos|Der Wald sucht sich eine neue Hüterin.
+Das sprechende Tor|Nur ein gutes Rätsel öffnet den Weg.
+Sturmweber|Eine Weberin knüpft den Wind in ihr Tuch.
+Der Schlüssel der Riesen|Ein Schlüssel so groß wie ein Pflug taucht auf.
+Mondbrunnen|Wer hineinschaut, vergisst einen Namen.
+Die Rabenbibliothek|Jede Nacht fehlt ein weiteres Buch.
+Winterkönigs Erbe|Ein Frostzeichen erscheint auf einer Kinderhand.`]];
+const H='Kim,Alex,Toni,Robin,Sascha,Mika,Jona,Charlie,Luca,Nika'.split(','),P='Bremen,Husum,Lindau,Görlitz,Passau,Wismar,Goslar,Trier,Jena,Emden'.split(',');
+const VN='Anna,Bernd,Clara,David,Eva,Felix,Greta,Henrik,Ida,Jakob'.split(','),NN='Albrecht,Brandt,Conradi,Dorn,Ehlers,Falk,Grimm,Hagedorn,Imhof,Jansen'.split(',');
+const B=G.flatMap((g,gi)=>g[3].split('\n').map((l,j)=>{
+ const i=gi*10+j,[t,hook]=l.split('|'),a=VN[j]+' '+NN[(j+gi*3)%10],h=H[(i*3+gi)%10],p=P[(i*7+gi)%10],s=g[2];
+ const mid=[[`Am nächsten Morgen kehrt ${h} an den Ort zurück, an dem alles begann.`,s[0],'Ein kleines Zeichen, das gestern noch niemand bemerkt hat, weist die Richtung.',`${h} notiert jede Einzelheit und beschließt, nicht aufzugeben.`],
+ [`In einem Gasthaus am Rand von ${p} erzählt eine alte Bekannte, was sie weiß.`,s[1],'Draußen beginnt es zu regnen, während die Stunden vergehen.',`Zum ersten Mal zweifelt ${h}, ob der eingeschlagene Weg der richtige ist.`],
+ ['Die Nacht bringt wenig Schlaf und viele Gedanken.',`Doch gegen Morgen erkennt ${h} den entscheidenden Zusammenhang.`,'Jetzt bleibt nur noch ein Schritt, und der verlangt Mut.']];
+ const ch=[[`${t}, von ${a}.`,hook,`Für ${h} beginnt alles an einem stillen Abend in ${p}.`,'Was zunächst wie eine Kleinigkeit wirkt, lässt bald niemanden mehr los.'],...mid.slice(0,1+(i%3)),[s[2],`Als ${h} viel später durch ${p} geht, sieht alles ein wenig anders aus.`,`Ende der Geschichte: ${t}.`]];
+ return{id:i,t,a,gi,hook,ch,min:Math.max(1,Math.round(ch.flat().join(' ').split(' ').length/140))};
+}));
+const cover=b=>{const h=(b.id*137)%360;return`<svg class="cover" viewBox="0 0 88 120"><linearGradient id="c${b.id}" gradientTransform="rotate(${b.id*47%90})"><stop stop-color="hsl(${h},70%,45%)"/><stop offset="1" stop-color="hsl(${(h+70)%360},65%,16%)"/></linearGradient><rect width="88" height="120" fill="url(#c${b.id})"/><circle cx="${10+b.id*23%70}" cy="${10+b.id*31%100}" r="${24+b.id%5*7}" fill="#fff" opacity=".13"/><path transform="translate(20 36) scale(2)" d="${G[b.gi][1]}" fill="none" stroke="#fff" stroke-width="1.5"/></svg>`};
+// Speicher
+const KEY='hoerbuecherDeluxe',day=(d=new Date())=>d.toLocaleDateString('sv');
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fresh=()=>({name:'',voice:'m',firstOpenedDate:day(),days:{},prog:{},done:[],genre:{},rate:1});
+let isNew=!S;S=Object.assign(fresh(),S);
+// Ansichten
+let tab=0,filter=-1;
+const card=b=>`<button class="card" data-id="${b.id}">${cover(b)}<span><h3>${b.t}</h3><p>${b.a}</p><p class="mut">${b.hook}</p><p class="mut">${G[b.gi][0]}, ca. ${b.min} Min.${S.done.includes(b.id)?' ✓ gehört':S.prog[b.id]?' (angefangen)':''}</p></span></button>`;
+function home(){
+ const q=$('#q').value.toLowerCase(),r=B.filter(b=>(filter<0||b.gi===filter)&&(b.t+' '+b.a).toLowerCase().includes(q));
+ $('#pills').innerHTML=['Alle',...G.map(g=>g[0])].map((n,i)=>`<button class="btn ${i-1===filter?'on':''}" data-f="${i-1}">${n}</button>`).join('');
+ $('#count').textContent=r.length?r.length+' Hörbücher':'Nichts gefunden. Versuch einen anderen Suchbegriff.';
+ $('#list').innerHTML=r.map(card).join('');
+}
+const fmt=s=>s<3600?Math.floor(s/60)+' Min.':Math.floor(s/3600)+' Std. '+Math.floor(s%3600/60)+' Min.';
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+function usage(){
+ let streak=0,i=(S.days[day()]||0)>=60?0:1;while((S.days[day(ago(i))]||0)>=60){streak++;i++}
+ const week=[6,5,4,3,2,1,0].map(n=>[ago(n),S.days[day(ago(n))]||0]),max=Math.max(60,...week.map(w=>w[1]));
+ const tips=B.filter(b=>!S.done.includes(b.id)).sort((a,b)=>(S.genre[b.gi]||0)-(S.genre[a.gi]||0)||(a.id*37+new Date().getDate())%101-(b.id*37+new Date().getDate())%101).slice(0,4);
+ $('#v1').innerHTML=`<h1>Tägliche Nutzung</h1><div class="stats"><div class="g panel">Heute gehört<strong>${fmt(S.days[day()]||0)}</strong></div><div class="g panel">Tage in Folge<strong>${streak}</strong></div></div><h2>Letzte 7 Tage (Minuten)</h2><div class="g panel" id="chart">${week.map(([d,v])=>`<div>${Math.round(v/60)}<i style="height:${v/max*120+3}px"></i>${d.toLocaleDateString('de-DE',{weekday:'short'})}</div>`).join('')}</div><h2>Hörvorschläge für dich</h2><div class="grid">${tips.map(card).join('')}</div>`;
+}
+const voiceButtons=()=>$$('.voices').forEach(e=>e.innerHTML=[['m','Männliche Stimme'],['w','Weibliche Stimme']].map(([v,n])=>`<button class="btn ${S.voice===v?'on':''}" data-v="${v}" aria-pressed="${S.voice===v}">${n}</button>`).join(''));
+function profile(){
+ const total=Object.values(S.days).reduce((a,b)=>a+b,0),n=S.done.length;
+ $('#v2').innerHTML=`<h1>${esc(S.name)}</h1><div class="g panel"><p>Dabei seit <b>${new Date(S.firstOpenedDate+'T12:00').toLocaleDateString('de-DE')}</b></p><p>Gesamte Hörzeit: <b>${fmt(total)}</b></p><h2>${n}/100 Hörbücher gehört</h2><div class="meter"><i style="width:${n}%"></i></div></div><h2>Vorlesestimme</h2><div class="two voices"></div><h2>Daten</h2><button class="btn" id="reset">Alles zurücksetzen</button>`;
+ voiceButtons();
+}
+const render=()=>[home,usage,profile][tab]();
+// Navigation mit Ziehen
+const nav=$('nav'),pill=$('#pill');let drag=false;
+const go=n=>{tab=n;pill.style.transform=`translateX(${n*100}%)`;[0,1,2].forEach(i=>$('#v'+i).hidden=i!==n);render();scrollTo(0,0)};
+const pos=e=>{const r=nav.getBoundingClientRect(),w=(r.width-12)/3;return Math.max(0,Math.min(2,(e.clientX-r.left-6)/w-.5))};
+const slide=e=>pill.style.transform=`translateX(${pos(e)*100}%)`;
+nav.onpointerdown=e=>{drag=true;nav.setPointerCapture(e.pointerId);pill.classList.add('drag');$('#disp').setAttribute('scale',55);slide(e)};
+nav.onpointermove=e=>{if(drag)slide(e)};
+const drop=e=>{if(!drag)return;drag=false;pill.classList.remove('drag');$('#disp').setAttribute('scale',20);go(e.type==='pointerup'?Math.round(pos(e)):tab)};
+nav.onpointerup=nav.onpointercancel=drop;
+$$('nav button').forEach((b,i)=>b.onclick=e=>{if(!e.detail)go(i)});
+// Player
+const TTS=window.speechSynthesis;let cur=null,c=0,s=0,playing=false,run=0,sleepEnd=0,lock=null;
+function utter(text){
+ const u=new SpeechSynthesisUtterance(text),de=TTS.getVoices().filter(v=>/^de/i.test(v.lang));
+ const re=S.voice==='m'?/(\bmale|männ|conrad|stefan|markus|yannick|hans|martin|florian|killian|bernd|christoph|klaus|ralf|reed|rocko|eddy|viktor)/i:/(female|weib|katja|hedda|anna|petra|marlene|vicki|amala|seraphina|louisa|elke|gisela|sandy|shelley|helena)/i;
+ const v=de.find(v=>re.test(v.name));
+ u.lang='de-DE';if(v||de[0])u.voice=v||de[0];
+ u.pitch=v?1:S.voice==='m'?.7:1.15;u.rate=S.rate;return u;
+}
+function say(){
+ if(!TTS){stop();alert('Dieser Browser kann nicht vorlesen. Bitte Chrome, Safari oder Edge verwenden.');return}
+ const my=++run;TTS.cancel();
+ const u=window._u=utter(cur.ch[c][s]);
+ u.onend=()=>{if(my===run&&playing)advance()};
+ u.onerror=e=>{if(my===run&&!/interrupted|canceled/.test(e.error))stop()};
+ TTS.speak(u);
+}
+function advance(){
+ if(++s>=cur.ch[c].length){s=0;if(++c>=cur.ch.length){c=0;if(!S.done.includes(cur.id))S.done.push(cur.id);delete S.prog[cur.id];save();stop();render();return}}
+ update();say();
+}
+function update(){
+ if(!cur)return;
+ S.prog[cur.id]=[c,s];save();
+ $('#pt').textContent=cur.t;
+ $('#pc').textContent=`Kapitel ${c+1} von ${cur.ch.length}`;
+ $('#line').textContent=cur.ch[c][s];
+ $('#seek').max=cur.ch.flat().length-1;
+ $('#seek').value=cur.ch.slice(0,c).flat().length+s;
+ $('#play').textContent=playing?'❚❚ Pause':'▶ Hören';
+}
+async function play(){playing=true;update();say();try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function stop(){playing=false;run++;TTS&&TTS.cancel();lock&&lock.release();lock=null;update()}
+function open(id){stop();cur=B[id];[c,s]=S.prog[id]||[0,0];$('#player').hidden=false;play()}
+const jump=n=>{c=Math.max(0,Math.min(cur.ch.length-1,n));s=0;update();if(playing)say()};
+$('#play').onclick=()=>playing?stop():play();
+$('#prev').onclick=()=>jump(s>0?c:c-1);
+$('#next').onclick=()=>jump(c+1);
+$('#close').onclick=()=>{stop();cur=null;$('#player').hidden=true;render()};
+$('#seek').onchange=e=>{let n=+e.target.value;c=0;while(n>=cur.ch[c].length)n-=cur.ch[c++].length;s=n;update();if(playing)say()};
+$('#rate').value=S.rate;
+$('#rate').onchange=e=>{S.rate=+e.target.value;save();if(playing)say()};
+$('#sleep').onchange=e=>sleepEnd=+e.target.value?Date.now()+e.target.value*6e4:0;
+setInterval(()=>{
+ if(sleepEnd&&Date.now()>=sleepEnd){sleepEnd=0;$('#sleep').value=0;stop()}
+ if(!playing)return;
+ S.days[day()]=(S.days[day()]||0)+1;S.genre[cur.gi]=(S.genre[cur.gi]||0)+1;save();
+},1000);
+setInterval(()=>{if(playing&&tab&&scrollY<50)render()},15000);
+// Klicks
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.id)open(+t.dataset.id);
+ if(t.dataset.f){filter=+t.dataset.f;home()}
+ if(t.dataset.v){S.voice=t.dataset.v;if(!isNew)save();voiceButtons();if(playing)say()}
+ if(t.id==='test'&&TTS){stop();TTS.speak(window._u=utter('Hallo! So klinge ich, wenn ich dir dein Hörbuch vorlese.'))}
+ if(t.id==='reset'&&confirm('Wirklich alle Daten löschen?')){stop();try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+});
+$('#q').oninput=home;
+$('#go').onclick=()=>{const n=$('#name').value.trim();if(!n){$('#name').placeholder='Bitte gib deinen Namen ein';$('#name').focus();return}S.name=n;S.firstOpenedDate=day();isNew=false;save();TTS&&TTS.cancel();$('#onb').hidden=true;render()};
+// Start
+if(/Chrome\//.test(navigator.userAgent))document.documentElement.classList.add('lg');
+for(let i=0;i<70;i++){const x=document.createElement('b');x.style.cssText=`left:${i*61.8%100}%;top:${i*37.3%100}%;opacity:${.2+i%5/8}`;$('#sky').append(x)}
+TTS&&TTS.getVoices();
+if(isNew){$('#onb').hidden=false;voiceButtons()}
+home();
+</script>
+</body>
+</html>
