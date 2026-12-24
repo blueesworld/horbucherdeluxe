@@ -342,11 +342,10 @@ const R=['{h} nickt langsam und hakt noch einmal nach.','{h} überlegt lange, be
 const mix=(a,n)=>a.map((x,k)=>[Math.abs(Math.sin(n*97+k*13.7)*1e4)%1,x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 function mk(l,gi,i,au){
  const [t,hook]=l.split('|'),h=H[(i*3+gi)%10],p=P[(i*7+gi)%10],s=G[gi][2],a=mix(A,i+1),o=mix(O,i+2),d=mix(D,i+3),e=mix(E,i+4),b=mix(A2,i+5),q=mix(R,i+6),n=x=>x.replace('{h}',h);
- const cap=t.length;
  const count=12+((i*7+gi*3)%5); // 12–16 Mittelkapitel
  const mid=T.slice(0,count).map((z,k)=>{
    const base=6*k;
-   const extra=[o[base],o[base+1],...(k%2===0?[o[(base+2)%o.length]]:[])];
+   const extra=[o[base%o.length],o[(base+1)%o.length],...(k%2===0?[o[(base+2)%o.length]]:[])];
    return [`${z} ${n(a[k%a.length])}.`,...extra,
      ...(k===1?[s[0]]:k===Math.floor(count/2)?[s[1]]:[]),
      n(d[k%d.length]),n(q[k%q.length]),o[(base+3)%o.length],o[(base+4)%o.length],
