@@ -245,20 +245,10 @@ Das Rätsel der Glühwürmchen|Tausende Lichter blinken plötzlich im Gleichtakt
 Die Schleuse am Ende der Welt|Ein Kanu erreicht ein Tor, das niemand bedient.|Rosa Lindner
 Samstags um zehn|Zwei Fremde teilen sich jede Woche dieselbe Parkbank.|Sven Haas
 Planet der langen Schatten|Eine Sonde findet Fußspuren, wo niemand sein dürfte.|Tina Marx
-Die Glocke unter dem See|Bei Vollmond läutet es aus der Tiefe.|Uwe Stein
-Die Flöte im Moor|Aus dem Nebel klingt jeden Abend dieselbe Melodie.|Anja Reuter
-Sieben Sekunden|Eine Aufnahme bricht an genau derselben Stelle ab.|Boris Thal
-Das Fenster im Zug|Eine Frau sieht sich selbst am Bahnsteig stehen.|Carla Neumann
-Der Wächter der Uhr|Die Turmuhr wird seit dreißig Jahren nicht mehr gestellt.|Deniz Arslan
-Papierboote|Jeden Morgen liegt ein gefaltetes Boot auf der Fensterbank.|Elisabeth Kraus
-Die letzte Fähre|Ein Fahrgast steigt ein und wird nie wieder gesehen.|Frank Osterloh
-Stromausfall|Als das Licht zurückkommt, steht ein Stuhl anders.|Greta Lindqvist
-Die Stimme im Aufzug|Zwischen zwei Stockwerken sagt jemand etwas.|Henrik Bahl
-Das Haus ohne Nummer|Ein Briefträger findet eine Adresse, die es nicht gibt.|Iris Falkenberg
-Nachtschicht im Archiv|Ein Band fehlt, doch die Lücke ist verzeichnet.|Jonas Wieland`.split('\n');
+Die Glocke unter dem See|Bei Vollmond läutet es aus der Tiefe.|Uwe Stein`.split('\n');
 // Bausteine für die Kapitel
-const T=['Am nächsten Morgen','Gegen Mittag','Am Nachmittag','Kurz vor Sonnenuntergang','Am späten Abend','Mitten in der Nacht','Zwei Tage später','Am Wochenende','Eine Woche darauf','Ein paar Tage danach','Kurz vor Monatsende','Als der Regen endlich nachlässt','An einem stillen Dienstag','Wieder einmal am frühen Morgen','Spät in der Nacht','Ganz früh, noch vor dem Weckruf'];
-const A=['geht {h} noch einmal an den Ort, an dem alles begann','spricht {h} mit jemandem, der mehr weiß, als er zugibt','sortiert {h} alle Hinweise auf einem großen Blatt Papier','folgt {h} einer Spur, die bisher niemand ernst genommen hat','sitzt {h} lange schweigend da und denkt nach','findet {h} eine Notiz in einer unbekannten Handschrift','bittet {h} eine alte Freundin um Rat','macht sich {h} ganz allein auf den Weg','entdeckt {h} etwas, das vorher niemandem aufgefallen war','beginnt {h} noch einmal ganz von vorn','trägt {h} alles zusammen, was bisher gesagt wurde','lässt {h} die letzten Tage noch einmal Revue passieren','sucht {h} das Gespräch mit einem alten Bekannten','prüft {h} eine Behauptung, die zu gut klingt, um wahr zu sein','kehrt {h} an den Anfang der Geschichte zurück','schreibt {h} drei Fragen auf, die noch offen sind'];
+const T=['Am nächsten Morgen','Gegen Mittag','Am Nachmittag','Kurz vor Sonnenuntergang','Am späten Abend','Zwei Tage später','Am Wochenende','Eine Woche darauf'];
+const A=['geht {h} noch einmal an den Ort, an dem alles begann','spricht {h} mit jemandem, der mehr weiß, als er zugibt','sortiert {h} alle Hinweise auf einem großen Blatt Papier','folgt {h} einer Spur, die bisher niemand ernst genommen hat','sitzt {h} lange schweigend da und denkt nach','findet {h} eine Notiz in einer unbekannten Handschrift','bittet {h} eine alte Freundin um Rat','macht sich {h} ganz allein auf den Weg','entdeckt {h} etwas, das vorher niemandem aufgefallen war','beginnt {h} noch einmal ganz von vorn'];
 const O=`Die Luft ist kühl und riecht nach Regen.
 Irgendwo in der Ferne schlägt eine Uhr.
 Ein schmaler Streifen Licht fällt auf den Boden.
@@ -322,36 +312,16 @@ Das Schweigen dauert einen Moment zu lange.
 Draußen gehen nach und nach die Lichter an.
 Selbst die vertrauten Dinge wirken auf einmal fremd.
 Ein Funke Hoffnung macht sich bemerkbar.
-Der nächste Schritt will gut überlegt sein.
-Ein Schatten bewegt sich am Ende des Gangs.
-Die Uhr über der Tür geht zwei Minuten nach.
-Etwas an dieser Geschichte stimmt von Anfang an nicht.
-Auf dem Boden liegt ein halb zerknüllter Brief.
-Hinter dem Vorhang bewegt sich nichts, und doch wirkt alles unruhig.
-Ein leises Klicken ist zu hören, dann Stille.
-Von draußen dringt das Geräusch eines vorbeifahrenden Wagens herein.
-Die Antwort liegt vielleicht in einer Kleinigkeit verborgen.
-Man merkt, dass hier jemand mitgedacht hat.
-Ein tiefer Atemzug, dann geht es weiter.
-Der Raum wirkt größer, als er sein dürfte.
-Nichts ist so, wie es beim ersten Blick schien.`.split('\n');
-const D=['„Du solltest vorsichtig sein“, sagt eine leise Stimme.','„Ich habe das schon einmal erlebt“, meint ein alter Mann.','„Warum fragst du erst jetzt?“, lautet die knappe Antwort.','„Manches bleibt besser verborgen“, warnt die Nachbarin.','„Wenn du Hilfe brauchst, bin ich da“, verspricht ein Freund.','„Das kann kein Zufall sein“, murmelt {h}.','„Schau genauer hin“, rät jemand im Vorbeigehen.','„Die Wahrheit ist einfacher, als du denkst“, heißt es geheimnisvoll.','„Ich sage nur, was ich gesehen habe“, beteuert der Zeuge.','„Morgen wirst du es verstehen“, sagt die alte Dame und lächelt.','„Hast du das wirklich selbst gesehen?“, fragt {h} zurück.','„Es gab da noch eine Kleinigkeit“, gibt der Nachbar zu.','„Wir sollten es aufschreiben, bevor wir es vergessen“, schlägt jemand vor.','„Ich habe gewartet, dass du fragst“, sagt die Frau am Fenster.','„Nicht alles, was fehlt, ist verloren“, meint der alte Lehrer.','„Komm morgen wieder, dann weiß ich vielleicht mehr“, heißt es zum Abschied.'];
-const E=['{h} spürt, dass es jetzt kein Zurück mehr gibt.','Noch fehlt ein Stück, aber das Bild wird langsam klarer.','{h} atmet tief durch und macht weiter.','Vielleicht lag die Antwort die ganze Zeit ganz nah.','Zum ersten Mal wächst ein leiser Zweifel.','{h} beschließt, niemandem vorschnell zu vertrauen.','Ein Gedanke lässt sich einfach nicht mehr abschütteln.','Geduld, denkt {h}, ist jetzt das Wichtigste.','Diese Begegnung wird noch wichtig werden.','Erst viel später zeigt sich, was das bedeutet hat.','{h} merkt, dass die Frage wichtiger ist als die Antwort.','Ein kleiner Hinweis genügt, um die Richtung zu ändern.','Nichts bleibt hier ohne Grund.','{h} geht langsam weiter und hört genau hin.','Der Tag neigt sich, doch die Suche geht weiter.','Morgen wird vieles anders aussehen.'];
-const A2=['prüft {h} jede Aussage ein zweites Mal','schreibt {h} alles sorgfältig auf','sieht sich {h} in Ruhe die Umgebung an','stellt {h} eine Frage, mit der niemand gerechnet hat','vergleicht {h} das Gesehene mit früheren Hinweisen','gönnt sich {h} eine kurze Pause bei einem heißen Tee','kehrt {h} um und schaut ein zweites Mal hin','fasst {h} neuen Mut und geht weiter','überlegt {h} sich jeden Schritt ganz genau','lässt {h} nichts außer Acht'];
-const R=['{h} nickt langsam und hakt noch einmal nach.','{h} überlegt lange, bevor eine Antwort kommt.','Darauf weiß {h} zunächst nichts zu erwidern.','{h} bedankt sich und merkt sich jedes Wort.','„Erzähl mir alles von Anfang an“, bittet {h}.','{h} hält dem Blick stand und bleibt ruhig.','„Und was verschweigst du mir noch?“, fragt {h}.','Diese Worte gehen {h} nicht mehr aus dem Kopf.','{h} notiert sich den Namen und die Uhrzeit.','Ein kurzer Blickwechsel sagt mehr als viele Worte.'];
+Der nächste Schritt will gut überlegt sein.`.split('\n');
+const D=['„Du solltest vorsichtig sein“, sagt eine leise Stimme.','„Ich habe das schon einmal erlebt“, meint ein alter Mann.','„Warum fragst du erst jetzt?“, lautet die knappe Antwort.','„Manches bleibt besser verborgen“, warnt die Nachbarin.','„Wenn du Hilfe brauchst, bin ich da“, verspricht ein Freund.','„Das kann kein Zufall sein“, murmelt {h}.','„Schau genauer hin“, rät jemand im Vorbeigehen.','„Die Wahrheit ist einfacher, als du denkst“, heißt es geheimnisvoll.','„Ich sage nur, was ich gesehen habe“, beteuert der Zeuge.','„Morgen wirst du es verstehen“, sagt die alte Dame und lächelt.'];
+const E=['{h} spürt, dass es jetzt kein Zurück mehr gibt.','Noch fehlt ein Stück, aber das Bild wird langsam klarer.','{h} atmet tief durch und macht weiter.','Vielleicht lag die Antwort die ganze Zeit ganz nah.','Zum ersten Mal wächst ein leiser Zweifel.','{h} beschließt, niemandem vorschnell zu vertrauen.','Ein Gedanke lässt sich einfach nicht mehr abschütteln.','Geduld, denkt {h}, ist jetzt das Wichtigste.','Diese Begegnung wird noch wichtig werden.','Erst viel später zeigt sich, was das bedeutet hat.'];
+const A2=['prüft {h} jede Aussage ein zweites Mal','schreibt {h} alles sorgfältig auf','sieht sich {h} in Ruhe die Umgebung an','stellt {h} eine Frage, mit der niemand gerechnet hat','vergleicht {h} das Gesehene mit früheren Hinweisen','gönnt sich {h} eine kurze Pause bei einem heißen Tee','kehrt {h} um und schaut ein zweites Mal hin','fasst {h} neuen Mut und geht weiter'];
+const R=['{h} nickt langsam und hakt noch einmal nach.','{h} überlegt lange, bevor eine Antwort kommt.','Darauf weiß {h} zunächst nichts zu erwidern.','{h} bedankt sich und merkt sich jedes Wort.','„Erzähl mir alles von Anfang an“, bittet {h}.','{h} hält dem Blick stand und bleibt ruhig.','„Und was verschweigst du mir noch?“, fragt {h}.','Diese Worte gehen {h} nicht mehr aus dem Kopf.'];
 const mix=(a,n)=>a.map((x,k)=>[Math.abs(Math.sin(n*97+k*13.7)*1e4)%1,x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 function mk(l,gi,i,au){
  const [t,hook]=l.split('|'),h=H[(i*3+gi)%10],p=P[(i*7+gi)%10],s=G[gi][2],a=mix(A,i+1),o=mix(O,i+2),d=mix(D,i+3),e=mix(E,i+4),b=mix(A2,i+5),q=mix(R,i+6),n=x=>x.replace('{h}',h);
- const count=12+((i*7+gi*3)%5); // 12–16 Mittelkapitel
- const mid=T.slice(0,count).map((z,k)=>{
-   const base=6*k;
-   const extra=[o[base%o.length],o[(base+1)%o.length],...(k%2===0?[o[(base+2)%o.length]]:[])];
-   return [`${z} ${n(a[k%a.length])}.`,...extra,
-     ...(k===1?[s[0]]:k===Math.floor(count/2)?[s[1]]:[]),
-     n(d[k%d.length]),n(q[k%q.length]),o[(base+3)%o.length],o[(base+4)%o.length],
-     `Danach ${n(b[k%b.length])}.`,o[(base+5)%o.length],o[(base+6)%o.length],n(e[k%e.length])];
- });
- const ch=[[`${t}, von ${au}.`,hook,`Für ${h} beginnt alles an einem stillen Abend in ${p}.`,'Was zunächst wie eine Kleinigkeit wirkt, lässt bald niemanden mehr los.','Schon am ersten Tag zeigt sich, dass hier mehr dahintersteckt als gedacht.'],...mid,[s[2],`Als ${h} viel später durch ${p} geht, sieht alles ein wenig anders aus.`,`Und doch bleibt eine Frage offen, die ${h} so schnell nicht vergisst.`,`Ende der Geschichte: ${t}.`]];
+ const mid=T.slice(0,6+i%3).map((z,k)=>[`${z} ${n(a[k])}.`,o[6*k],o[6*k+1],...(k===1?[s[0]]:k===4?[s[1]]:[]),n(d[k]),n(q[k]),o[6*k+2],o[6*k+3],`Danach ${n(b[k])}.`,o[6*k+4],o[6*k+5],n(e[k])]);
+ const ch=[[`${t}, von ${au}.`,hook,`Für ${h} beginnt alles an einem stillen Abend in ${p}.`,'Was zunächst wie eine Kleinigkeit wirkt, lässt bald niemanden mehr los.'],...mid,[s[2],`Als ${h} viel später durch ${p} geht, sieht alles ein wenig anders aus.`,`Ende der Geschichte: ${t}.`]];
  return{id:i,t,a:au,gi,hook,ch,min:Math.round(ch.flat().join(' ').split(' ').length/130)};
 }
 const B=G.flatMap((g,gi)=>g[3].split('\n').map((l,j)=>mk(l,gi,gi*10+j,VN[j]+' '+NN[(j+gi*3)%10]))).concat(NEU.map((l,gi)=>mk(l,gi,100+gi,l.split('|')[2])));
@@ -360,7 +330,7 @@ let uid=0;const cover=b=>{const id='c'+(++uid),h=(b.id*137)%360;return`<svg clas
 const KEY='hoerbuecherDeluxe',day=(d=new Date())=>d.toLocaleDateString('sv');
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const fresh=()=>({name:'',voice:'m',firstOpenedDate:day(),days:{},prog:{},done:[],genre:{},rate:1,remind:false,lastRemind:0,lastSuggest:0});
+const fresh=()=>({name:'',voice:'m',firstOpenedDate:day(),days:{},prog:{},done:[],genre:{},rate:1});
 let isNew=!S;S=Object.assign(fresh(),S);
 // Ansichten
 let tab=0,filter=-1;
@@ -464,26 +434,6 @@ function nudge(){
 }
 const due=()=>S.remind&&!playing&&Date.now()-Math.max(S.lastListen||0,S.lastRemind||0)>=GAP;
 setInterval(()=>{const h=new Date().getHours();if(due()&&h>=9&&h<21)nudge()},60000);
-// NEU: Vorschlag jede Stunde
-const SGAP=36e5;
-function pickSuggest(){
- const pool=B.filter(b=>!S.done.includes(b.id));
- if(!pool.length)return null;
- const i=Math.floor(Date.now()/SGAP)%pool.length;
- return pool[i];
-}
-function suggest(){
- const b=pickSuggest();if(!b)return;
- S.lastSuggest=Date.now();save();
- try{
-   if(Notification.permission==='granted'){
-     const n=new Notification('Vorschlag: '+b.t,{body:b.hook+' – ca. '+b.min+' Min.',tag:'hd-suggest'});
-     n.onclick=()=>{window.focus();open(b.id)};
-   }
- }catch(e){}
-}
-const suggestDue=()=>Date.now()-(S.lastSuggest||0)>=SGAP;
-setInterval(()=>{const h=new Date().getHours();if(suggestDue()&&h>=9&&h<21&&!playing)suggest()},60000);
 function calendar(){
  const d=day().replace(/-/g,''),ev=[9,11,13,15,17,19,21].map(x=>['BEGIN:VEVENT','UID:hd-'+x+'@hoerbuecherdeluxe','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T'+String(x).padStart(2,'0')+'0000','DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Zeit für ein Hörbuch','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Zeit für ein Hörbuch','TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n'));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HoerbuecherDeluxe//DE',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='hoerbuch-erinnerung.ics';a.click();
