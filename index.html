@@ -11,50 +11,52 @@
 <title>HörbücherDeluxe</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:linear-gradient(#070b14,#0d1526) fixed;min-height:100vh}
+html{font-size:15px}
+body{font:1rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:linear-gradient(#070b14,#0d1526) fixed;min-height:100vh}
 #sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 #sky i{position:absolute;width:90vmax;height:60vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);animation:drift 26s ease-in-out infinite alternate;will-change:transform}
 #sky b{position:absolute;width:2px;height:2px;border-radius:50%;background:#cfe0ff}
 @keyframes drift{to{transform:translate(18vw,10vh) scale(1.2)}}
-main{max-width:1000px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px 330px}
-h1{font-size:1.9rem;letter-spacing:-.02em;margin-bottom:14px}
-h2{font-size:1.25rem;margin:24px 0 12px}
+main{max-width:880px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 14px 220px}
+h1{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:14px}
+h2{font-size:1.1rem;margin:18px 0 10px}
 .mut{color:#b9c3d6}
 button,input,select{font:inherit;color:#fff;border:0;cursor:pointer}
 :focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 .g{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 40%,rgba(37,99,235,.14));-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset -2px -2px 10px rgba(96,165,250,.25),inset 2px 0 6px rgba(167,139,250,.14),0 18px 40px rgba(0,0,0,.45)}
 .lg .g{backdrop-filter:blur(22px) saturate(190%) url(#liquid-glass)}
-.panel{border-radius:24px;padding:18px}
-.field{width:100%;min-height:52px;padding:0 18px;border-radius:16px;background:rgba(10,18,36,.75);border:1px solid #3a4a6b;cursor:text}
-.btn{min-height:48px;padding:0 20px;border-radius:99px;background:rgba(255,255,255,.1)}
+.panel{border-radius:20px;padding:14px}
+.field{width:100%;min-height:44px;padding:0 18px;border-radius:16px;background:rgba(10,18,36,.75);border:1px solid #3a4a6b;cursor:text}
+.btn{min-height:40px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.1)}
 .btn.on,.primary{background:#2563eb;box-shadow:0 6px 20px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.35)}
 #pills{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
 #pills .btn{flex:none}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-.card{display:flex;gap:14px;text-align:left;padding:12px;border-radius:20px;background:linear-gradient(135deg,rgba(40,56,90,.75),rgba(13,21,38,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.18);content-visibility:auto;contain-intrinsic-size:auto 150px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{display:flex;gap:14px;text-align:left;padding:12px;border-radius:20px;background:linear-gradient(135deg,rgba(40,56,90,.75),rgba(13,21,38,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.18);content-visibility:auto;contain-intrinsic-size:auto 106px}
 .card h3{font-size:1.05rem;line-height:1.3}
 .card p{font-size:.9rem}
-.cover{flex:none;width:88px;height:120px;border-radius:12px;display:block}
+.cover{flex:none;width:60px;height:82px;border-radius:12px;display:block}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stats strong{display:block;font-size:1.8rem}
+.stats strong{display:block;font-size:1.4rem}
 #chart{display:flex;align-items:flex-end;gap:8px;height:190px}
 #chart div{flex:1;text-align:center;font-size:.8rem}
 #chart i{display:block;border-radius:8px 8px 3px 3px;background:linear-gradient(#60a5fa,#2563eb);margin:4px 0}
 .meter{height:10px;border-radius:9px;background:#22304d;overflow:hidden;margin-top:8px}
 .meter i{display:block;height:100%;background:#3b82f6}
-nav{position:fixed;z-index:5;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(430px,calc(100% - 24px));height:72px;padding:6px;display:flex;touch-action:none;user-select:none}
+nav{position:fixed;z-index:5;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,calc(100% - 24px));height:60px;padding:6px;display:flex;touch-action:none;user-select:none}
 #bar{position:absolute;inset:0;border-radius:99px}
 #pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:99px;background:linear-gradient(160deg,rgba(96,165,250,.55),rgba(37,99,235,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 10px rgba(147,197,253,.4),0 6px 20px rgba(37,99,235,.4);transition:transform .45s cubic-bezier(.3,1.45,.5,1),scale .2s}
 .lg #pill{backdrop-filter:url(#liquid-drop) saturate(200%)}
 #pill.drag{transition:scale .2s;scale:1.16;filter:brightness(1.35)}
-nav button{position:relative;flex:1;background:none;font-size:.85rem;font-weight:600;touch-action:none}
-nav svg{display:block;margin:0 auto 2px}
-#player{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(94px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));border-radius:24px;padding:12px}
+nav button{position:relative;flex:1;background:none;font-size:.75rem;font-weight:600;touch-action:none}
+nav svg{display:block;margin:0 auto;width:20px;height:20px}
+#player{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));width:min(480px,calc(100% - 20px));border-radius:20px;padding:10px}
 #player .row{display:flex;align-items:center;gap:8px;margin-top:6px}
-#player .btn{padding:0;min-width:48px}
+#player .btn{padding:0;min-width:40px}
+#info{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #player select{min-height:44px;flex:1;min-width:0;border-radius:12px;background:#16233f;padding:0 8px}
 #line{font-size:.95rem;max-height:3em;overflow:auto}
-#seek{width:100%;accent-color:#3b82f6;height:28px}
+#seek{width:100%;accent-color:#3b82f6;height:22px}
 #onb{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:16px;background:rgba(4,7,14,.6);overflow:auto}
 #onb .panel{width:min(440px,100%);display:grid;gap:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -80,32 +82,35 @@ nav svg{display:block;margin:0 auto 2px}
 <section id="v2" hidden></section>
 </main>
 <div id="player" class="g" hidden>
-<strong id="pt"></strong>
-<div id="pc" class="mut"></div>
-<div id="line"></div>
-<input id="seek" type="range" min="0" aria-label="Fortschritt">
-<div class="row" style="justify-content:center">
+<div class="row" style="margin:0">
+<div id="info"><strong id="pt"></strong><div id="pc" class="mut"></div></div>
 <button class="btn" id="prev" aria-label="Kapitel zurück">⏮</button>
-<button class="btn primary" id="play" style="min-width:96px">▶</button>
+<button class="btn primary" id="play" aria-label="Abspielen oder Pause">▶</button>
 <button class="btn" id="next" aria-label="Kapitel vor">⏭</button>
+<button class="btn" id="more" aria-label="Mehr anzeigen">⋯</button>
+</div>
+<input id="seek" type="range" min="0" aria-label="Fortschritt">
+<div id="extra" hidden>
+<div id="line"></div>
+<div class="row">
+<select id="rate" aria-label="Geschwindigkeit"><option value="0.75">0,75x</option><option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option></select>
+<select id="sleep" aria-label="Sleep-Timer"><option value="0">Timer aus</option><option value="15">15 Min.</option><option value="30">30 Min.</option><option value="60">60 Min.</option></select>
 <button class="btn" id="close" aria-label="Player schließen">✕</button>
 </div>
-<div class="row">
-<select id="rate" aria-label="Geschwindigkeit"><option value="0.75">Tempo 0,75x</option><option value="1">Tempo 1x</option><option value="1.25">Tempo 1,25x</option><option value="1.5">Tempo 1,5x</option></select>
-<select id="sleep" aria-label="Sleep-Timer"><option value="0">Sleep-Timer aus</option><option value="15">Stopp in 15 Min.</option><option value="30">Stopp in 30 Min.</option><option value="60">Stopp in 60 Min.</option></select>
 </div>
 </div>
 <nav aria-label="Hauptmenü">
 <div id="bar" class="g"></div><div id="pill"></div>
-<button><svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
-<button><svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 21V11M12 21V3M19 21v-7"/></svg>Tägliche Nutzung</button>
-<button><svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg>Profil</button>
+<button><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
+<button><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 21V11M12 21V3M19 21v-7"/></svg>Tägliche Nutzung</button>
+<button><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg>Profil</button>
 </nav>
 <div id="onb" hidden>
 <div class="g panel">
 <h1>Willkommen</h1>
 <p>Welche Stimme soll dir vorlesen?</p>
 <div class="two voices"></div>
+<div class="pick"></div>
 <button class="btn" id="test">Stimme testen</button>
 <label for="name">Wie heißt du?</label>
 <input id="name" class="field" maxlength="30" autocomplete="given-name" placeholder="Dein Name">
@@ -237,7 +242,7 @@ const B=G.flatMap((g,gi)=>g[3].split('\n').map((l,j)=>{
  const ch=[[`${t}, von ${a}.`,hook,`Für ${h} beginnt alles an einem stillen Abend in ${p}.`,'Was zunächst wie eine Kleinigkeit wirkt, lässt bald niemanden mehr los.'],...mid.slice(0,1+(i%3)),[s[2],`Als ${h} viel später durch ${p} geht, sieht alles ein wenig anders aus.`,`Ende der Geschichte: ${t}.`]];
  return{id:i,t,a,gi,hook,ch,min:Math.max(1,Math.round(ch.flat().join(' ').split(' ').length/140))};
 }));
-const cover=b=>{const h=(b.id*137)%360;return`<svg class="cover" viewBox="0 0 88 120"><linearGradient id="c${b.id}" gradientTransform="rotate(${b.id*47%90})"><stop stop-color="hsl(${h},70%,45%)"/><stop offset="1" stop-color="hsl(${(h+70)%360},65%,16%)"/></linearGradient><rect width="88" height="120" fill="url(#c${b.id})"/><circle cx="${10+b.id*23%70}" cy="${10+b.id*31%100}" r="${24+b.id%5*7}" fill="#fff" opacity=".13"/><path transform="translate(20 36) scale(2)" d="${G[b.gi][1]}" fill="none" stroke="#fff" stroke-width="1.5"/></svg>`};
+let uid=0;const cover=b=>{const id='c'+(++uid),h=(b.id*137)%360;return`<svg class="cover" viewBox="0 0 88 120"><linearGradient id="${id}" gradientTransform="rotate(${b.id*47%90})"><stop stop-color="hsl(${h},70%,45%)"/><stop offset="1" stop-color="hsl(${(h+70)%360},65%,16%)"/></linearGradient><rect width="88" height="120" fill="url(#${id})"/><circle cx="${10+b.id*23%70}" cy="${10+b.id*31%100}" r="${24+b.id%5*7}" fill="#fff" opacity=".13"/><path transform="translate(20 36) scale(2)" d="${G[b.gi][1]}" fill="none" stroke="#fff" stroke-width="1.5"/></svg>`};
 // Speicher
 const KEY='hoerbuecherDeluxe',day=(d=new Date())=>d.toLocaleDateString('sv');
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -249,7 +254,8 @@ let tab=0,filter=-1;
 const card=b=>`<button class="card" data-id="${b.id}">${cover(b)}<span><h3>${b.t}</h3><p>${b.a}</p><p class="mut">${b.hook}</p><p class="mut">${G[b.gi][0]}, ca. ${b.min} Min.${S.done.includes(b.id)?' ✓ gehört':S.prog[b.id]?' (angefangen)':''}</p></span></button>`;
 function home(){
  const q=$('#q').value.toLowerCase(),r=B.filter(b=>(filter<0||b.gi===filter)&&(b.t+' '+b.a).toLowerCase().includes(q));
- $('#pills').innerHTML=['Alle',...G.map(g=>g[0])].map((n,i)=>`<button class="btn ${i-1===filter?'on':''}" data-f="${i-1}">${n}</button>`).join('');
+ if(!$('#pills').children.length)$('#pills').innerHTML=['Alle',...G.map(g=>g[0])].map((n,i)=>`<button class="btn ${i-1===filter?'on':''}" data-f="${i-1}">${n}</button>`).join('');
+ $$('#pills button').forEach(x=>x.classList.toggle('on',+x.dataset.f===filter));
  $('#count').textContent=r.length?r.length+' Hörbücher':'Nichts gefunden. Versuch einen anderen Suchbegriff.';
  $('#list').innerHTML=r.map(card).join('');
 }
@@ -261,10 +267,20 @@ function usage(){
  const tips=B.filter(b=>!S.done.includes(b.id)).sort((a,b)=>(S.genre[b.gi]||0)-(S.genre[a.gi]||0)||(a.id*37+new Date().getDate())%101-(b.id*37+new Date().getDate())%101).slice(0,4);
  $('#v1').innerHTML=`<h1>Tägliche Nutzung</h1><div class="stats"><div class="g panel">Heute gehört<strong>${fmt(S.days[day()]||0)}</strong></div><div class="g panel">Tage in Folge<strong>${streak}</strong></div></div><h2>Letzte 7 Tage (Minuten)</h2><div class="g panel" id="chart">${week.map(([d,v])=>`<div>${Math.round(v/60)}<i style="height:${v/max*120+3}px"></i>${d.toLocaleDateString('de-DE',{weekday:'short'})}</div>`).join('')}</div><h2>Hörvorschläge für dich</h2><div class="grid">${tips.map(card).join('')}</div>`;
 }
-const voiceButtons=()=>$$('.voices').forEach(e=>e.innerHTML=[['m','Männliche Stimme'],['w','Weibliche Stimme']].map(([v,n])=>`<button class="btn ${S.voice===v?'on':''}" data-v="${v}" aria-pressed="${S.voice===v}">${n}</button>`).join(''));
+const MALE=/\b(male|conrad|florian|killian|bernd|christoph|kasper|klaus|ralf|stefan|markus|yannick|hans|martin|viktor|reed|rocko|eddy|grandpa|opa)\b|männ/i;
+const FEMALE=/\b(female|katja|amala|seraphina|louisa|elke|gisela|klarissa|maja|tanja|hedda|anna|petra|marlene|vicki|helena|sandy|shelley|flo|grandma|oma)\b|weib|^google deutsch/i;
+const score=v=>(/natural|neural|premium|enhanced|erweitert|siri|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)-(/eddy|flo\b|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley/i.test(v.name)?3:0);
+const german=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)).sort((a,b)=>score(b)-score(a)):[];
+const match=()=>german().find(v=>(S.voice==='m'?MALE:FEMALE).test(v.name));
+function voiceButtons(){
+ const all=german(),missing=all.length&&!S.voiceName&&!match();
+ $$('.voices').forEach(e=>e.innerHTML=[['m','Männlich'],['w','Weiblich']].map(([v,n])=>`<button class="btn ${S.voice===v?'on':''}" data-v="${v}" aria-pressed="${S.voice===v}">${n}</button>`).join(''));
+ $$('.pick').forEach(e=>{e.innerHTML=`<select class="field" aria-label="Stimme auf diesem Gerät"><option value="">Beste Stimme automatisch</option>${all.map(v=>`<option value="${esc(v.voiceURI)}" ${S.voiceName===v.voiceURI?'selected':''}>${esc(v.name)}</option>`).join('')}</select>${missing?`<p class="mut">Keine ${S.voice==='m'?'Männerstimme':'Frauenstimme'} erkannt. ${S.voice==='m'?'Die Stimme wird nur tiefer gestellt. Am PC hat Microsoft Edge gute Männerstimmen; am Handy kannst du in den Einstellungen unter Sprachausgabe eine laden.':''}</p>`:''}`;
+ e.firstChild.onchange=ev=>{S.voiceName=ev.target.value;if(!isNew)save();voiceButtons();if(playing)say()}});
+}
 function profile(){
  const total=Object.values(S.days).reduce((a,b)=>a+b,0),n=S.done.length;
- $('#v2').innerHTML=`<h1>${esc(S.name)}</h1><div class="g panel"><p>Dabei seit <b>${new Date(S.firstOpenedDate+'T12:00').toLocaleDateString('de-DE')}</b></p><p>Gesamte Hörzeit: <b>${fmt(total)}</b></p><h2>${n}/100 Hörbücher gehört</h2><div class="meter"><i style="width:${n}%"></i></div></div><h2>Vorlesestimme</h2><div class="two voices"></div><h2>Daten</h2><button class="btn" id="reset">Alles zurücksetzen</button>`;
+ $('#v2').innerHTML=`<h1>${esc(S.name)}</h1><div class="g panel"><p>Dabei seit <b>${new Date(S.firstOpenedDate+'T12:00').toLocaleDateString('de-DE')}</b></p><p>Gesamte Hörzeit: <b>${fmt(total)}</b></p><h2>${n}/100 Hörbücher gehört</h2><div class="meter"><i style="width:${n}%"></i></div></div><h2>Vorlesestimme</h2><div class="two voices"></div><div class="pick" style="margin:8px 0"></div><button class="btn" id="test">Stimme testen</button><h2>Daten</h2><button class="btn" id="reset">Alles zurücksetzen</button>`;
  voiceButtons();
 }
 const render=()=>[home,usage,profile][tab]();
@@ -281,22 +297,21 @@ $$('nav button').forEach((b,i)=>b.onclick=e=>{if(!e.detail)go(i)});
 // Player
 const TTS=window.speechSynthesis;let cur=null,c=0,s=0,playing=false,run=0,sleepEnd=0,lock=null;
 function utter(text){
- const u=new SpeechSynthesisUtterance(text),de=TTS.getVoices().filter(v=>/^de/i.test(v.lang));
- const re=S.voice==='m'?/(\bmale|männ|conrad|stefan|markus|yannick|hans|martin|florian|killian|bernd|christoph|klaus|ralf|reed|rocko|eddy|viktor)/i:/(female|weib|katja|hedda|anna|petra|marlene|vicki|amala|seraphina|louisa|elke|gisela|sandy|shelley|helena)/i;
- const v=de.find(v=>re.test(v.name));
- u.lang='de-DE';if(v||de[0])u.voice=v||de[0];
- u.pitch=v?1:S.voice==='m'?.7:1.15;u.rate=S.rate;return u;
+ const u=new SpeechSynthesisUtterance(text),all=german(),own=all.find(v=>v.voiceURI===S.voiceName),m=own||match();
+ const v=m||all.find(v=>!(S.voice==='m'?FEMALE:MALE).test(v.name))||all[0];
+ u.lang='de-DE';if(v)u.voice=v;
+ u.pitch=m?1:S.voice==='m'?.75:1.05;u.rate=S.rate*.95;return u;
 }
 function say(){
  if(!TTS){stop();alert('Dieser Browser kann nicht vorlesen. Bitte Chrome, Safari oder Edge verwenden.');return}
  const my=++run;TTS.cancel();
  const u=window._u=utter(cur.ch[c][s]);
- u.onend=()=>{if(my===run&&playing)advance()};
+ u.onend=()=>setTimeout(()=>{if(my===run&&playing)advance()},300);
  u.onerror=e=>{if(my===run&&!/interrupted|canceled/.test(e.error))stop()};
  TTS.speak(u);
 }
 function advance(){
- if(++s>=cur.ch[c].length){s=0;if(++c>=cur.ch.length){c=0;if(!S.done.includes(cur.id))S.done.push(cur.id);delete S.prog[cur.id];save();stop();render();return}}
+ if(++s>=cur.ch[c].length){s=0;if(++c>=cur.ch.length){c=0;if(!S.done.includes(cur.id))S.done.push(cur.id);stop();s=0;c=0;delete S.prog[cur.id];save();render();return}}
  update();say();
 }
 function update(){
@@ -307,12 +322,13 @@ function update(){
  $('#line').textContent=cur.ch[c][s];
  $('#seek').max=cur.ch.flat().length-1;
  $('#seek').value=cur.ch.slice(0,c).flat().length+s;
- $('#play').textContent=playing?'❚❚ Pause':'▶ Hören';
+ $('#play').textContent=playing?'❚❚':'▶';
 }
 async function play(){playing=true;update();say();try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function stop(){playing=false;run++;TTS&&TTS.cancel();lock&&lock.release();lock=null;update()}
 function open(id){stop();cur=B[id];[c,s]=S.prog[id]||[0,0];$('#player').hidden=false;play()}
 const jump=n=>{c=Math.max(0,Math.min(cur.ch.length-1,n));s=0;update();if(playing)say()};
+$('#more').onclick=()=>$('#extra').hidden=!$('#extra').hidden;
 $('#play').onclick=()=>playing?stop():play();
 $('#prev').onclick=()=>jump(s>0?c:c-1);
 $('#next').onclick=()=>jump(c+1);
@@ -323,7 +339,7 @@ $('#rate').onchange=e=>{S.rate=+e.target.value;save();if(playing)say()};
 $('#sleep').onchange=e=>sleepEnd=+e.target.value?Date.now()+e.target.value*6e4:0;
 setInterval(()=>{
  if(sleepEnd&&Date.now()>=sleepEnd){sleepEnd=0;$('#sleep').value=0;stop()}
- if(!playing)return;
+ if(!playing||!TTS.speaking)return;
  S.days[day()]=(S.days[day()]||0)+1;S.genre[cur.gi]=(S.genre[cur.gi]||0)+1;save();
 },1000);
 setInterval(()=>{if(playing&&tab&&scrollY<50)render()},15000);
@@ -332,16 +348,18 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.id)open(+t.dataset.id);
  if(t.dataset.f){filter=+t.dataset.f;home()}
- if(t.dataset.v){S.voice=t.dataset.v;if(!isNew)save();voiceButtons();if(playing)say()}
+ if(t.dataset.v){S.voice=t.dataset.v;S.voiceName='';if(!isNew)save();voiceButtons();if(playing)say()}
  if(t.id==='test'&&TTS){stop();TTS.speak(window._u=utter('Hallo! So klinge ich, wenn ich dir dein Hörbuch vorlese.'))}
  if(t.id==='reset'&&confirm('Wirklich alle Daten löschen?')){stop();try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
 });
 $('#q').oninput=home;
+$('#name').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+addEventListener('pagehide',()=>TTS&&TTS.cancel());
 $('#go').onclick=()=>{const n=$('#name').value.trim();if(!n){$('#name').placeholder='Bitte gib deinen Namen ein';$('#name').focus();return}S.name=n;S.firstOpenedDate=day();isNew=false;save();TTS&&TTS.cancel();$('#onb').hidden=true;render()};
 // Start
 if(/Chrome\//.test(navigator.userAgent))document.documentElement.classList.add('lg');
 for(let i=0;i<70;i++){const x=document.createElement('b');x.style.cssText=`left:${i*61.8%100}%;top:${i*37.3%100}%;opacity:${.2+i%5/8}`;$('#sky').append(x)}
-TTS&&TTS.getVoices();
+if(TTS){TTS.getVoices();TTS.onvoiceschanged=voiceButtons}
 if(isNew){$('#onb').hidden=false;voiceButtons()}
 home();
 </script>
