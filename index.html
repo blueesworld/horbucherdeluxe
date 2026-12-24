@@ -245,7 +245,17 @@ Das Rätsel der Glühwürmchen|Tausende Lichter blinken plötzlich im Gleichtakt
 Die Schleuse am Ende der Welt|Ein Kanu erreicht ein Tor, das niemand bedient.|Rosa Lindner
 Samstags um zehn|Zwei Fremde teilen sich jede Woche dieselbe Parkbank.|Sven Haas
 Planet der langen Schatten|Eine Sonde findet Fußspuren, wo niemand sein dürfte.|Tina Marx
-Die Glocke unter dem See|Bei Vollmond läutet es aus der Tiefe.|Uwe Stein`.split('\n');
+Die Glocke unter dem See|Bei Vollmond läutet es aus der Tiefe.|Uwe Stein
+Die Schatten von Alsterdorf|Ein altes Tagebuch taucht in einem Antiquariat wieder auf.|Katrin Seidel
+Nachtexpress nach Norden|Ein Zugbegleiter findet ein vergessenes Tonband.|Lukas Becker
+Der Glasbläser von Harz|Eine alte Technik soll vor dem Aussterben bewahrt werden.|Miriam Koch
+Das Rätsel der Sternwarte|Ein Teleskop zeigt einen Lichtpunkt, der sich bewegt.|Norbert Hahn
+Die stille Bäckerei|Um drei Uhr nachts brennt Licht, obwohl niemand dort arbeitet.|Petra Wolf
+Briefe aus dem Moor|Ein Fundstück verbindet zwei Generationen.|Ralf Neumann
+Der Uhrmacher am Markt|Ein Werk mit drei Zeigern gibt Rätsel auf.|Sabine Kraus
+Echo im Tunnel|Ein Wartungstrupp hört eine Stimme aus der Lüftung.|Thomas Meier
+Die Insel der Möwen|Ein Boot kehrt ohne Netz, aber mit einer Karte zurück.|Vera Scholz
+Das letzte Kapitel|Ein Manuskript endet mitten im Satz.|Wolfgang Jung`.split('\n');
 // Bausteine für die Kapitel
 const T=['Am nächsten Morgen','Gegen Mittag','Am Nachmittag','Kurz vor Sonnenuntergang','Am späten Abend','Zwei Tage später','Am Wochenende','Eine Woche darauf'];
 const A=['geht {h} noch einmal an den Ort, an dem alles begann','spricht {h} mit jemandem, der mehr weiß, als er zugibt','sortiert {h} alle Hinweise auf einem großen Blatt Papier','folgt {h} einer Spur, die bisher niemand ernst genommen hat','sitzt {h} lange schweigend da und denkt nach','findet {h} eine Notiz in einer unbekannten Handschrift','bittet {h} eine alte Freundin um Rat','macht sich {h} ganz allein auf den Weg','entdeckt {h} etwas, das vorher niemandem aufgefallen war','beginnt {h} noch einmal ganz von vorn'];
@@ -318,11 +328,32 @@ const E=['{h} spürt, dass es jetzt kein Zurück mehr gibt.','Noch fehlt ein St�
 const A2=['prüft {h} jede Aussage ein zweites Mal','schreibt {h} alles sorgfältig auf','sieht sich {h} in Ruhe die Umgebung an','stellt {h} eine Frage, mit der niemand gerechnet hat','vergleicht {h} das Gesehene mit früheren Hinweisen','gönnt sich {h} eine kurze Pause bei einem heißen Tee','kehrt {h} um und schaut ein zweites Mal hin','fasst {h} neuen Mut und geht weiter'];
 const R=['{h} nickt langsam und hakt noch einmal nach.','{h} überlegt lange, bevor eine Antwort kommt.','Darauf weiß {h} zunächst nichts zu erwidern.','{h} bedankt sich und merkt sich jedes Wort.','„Erzähl mir alles von Anfang an“, bittet {h}.','{h} hält dem Blick stand und bleibt ruhig.','„Und was verschweigst du mir noch?“, fragt {h}.','Diese Worte gehen {h} nicht mehr aus dem Kopf.'];
 const mix=(a,n)=>a.map((x,k)=>[Math.abs(Math.sin(n*97+k*13.7)*1e4)%1,x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const T2=['Am nächsten Morgen','Gegen Mittag','Am Nachmittag','Kurz vor Sonnenuntergang','Am späten Abend','Zwei Tage später','Am Wochenende','Eine Woche darauf','In der Morgendämmerung','Nach Einbruch der Dunkelheit','Mitten in der Nacht','Am frühen Vormittag'];
+const A3=['überprüft {h} die letzten Notizen noch einmal','legt {h} eine Pause ein und ordnet die Gedanken','sucht {h} nach einem Detail, das bisher übersehen wurde','führt {h} ein kurzes Gespräch mit einer Zeugin','vergleicht {h} zwei widersprüchliche Berichte','kehrt {h} an den Ausgangspunkt zurück'];
 function mk(l,gi,i,au){
- const [t,hook]=l.split('|'),h=H[(i*3+gi)%10],p=P[(i*7+gi)%10],s=G[gi][2],a=mix(A,i+1),o=mix(O,i+2),d=mix(D,i+3),e=mix(E,i+4),b=mix(A2,i+5),q=mix(R,i+6),n=x=>x.replace('{h}',h);
- const mid=T.slice(0,6+i%3).map((z,k)=>[`${z} ${n(a[k])}.`,o[6*k],o[6*k+1],...(k===1?[s[0]]:k===4?[s[1]]:[]),n(d[k]),n(q[k]),o[6*k+2],o[6*k+3],`Danach ${n(b[k])}.`,o[6*k+4],o[6*k+5],n(e[k])]);
- const ch=[[`${t}, von ${au}.`,hook,`Für ${h} beginnt alles an einem stillen Abend in ${p}.`,'Was zunächst wie eine Kleinigkeit wirkt, lässt bald niemanden mehr los.'],...mid,[s[2],`Als ${h} viel später durch ${p} geht, sieht alles ein wenig anders aus.`,`Ende der Geschichte: ${t}.`]];
- return{id:i,t,a:au,gi,hook,ch,min:Math.round(ch.flat().join(' ').split(' ').length/130)};
+ const [t,hook]=l.split('|'),h=H[(i*3+gi)%10],p=P[(i*7+gi)%10],s=G[gi][2],a=mix(A,i+1),o=mix(O,i+2),d=mix(D,i+3),e=mix(E,i+4),b=mix(A2,i+5),q=mix(R,i+6),r=mix(A3,i+7),n=x=>x.replaceAll('{h}',h);
+ const ol=o.length;
+ const mid=T2.slice(0,10+i%3).map((z,k)=>{
+  const pick=idx=>o[(k*9+i*3+idx)%ol];
+  return[
+   `${z} ${n(a[k%a.length])}.`,
+   pick(0),pick(1),pick(2),
+   ...(k===1?[s[0]]:k===5?[s[1]]:[]),
+   n(d[k%d.length]),n(q[k%q.length]),
+   pick(3),pick(4),
+   `Danach ${n(b[k%b.length])}.`,
+   pick(5),pick(6),
+   `Später ${n(r[k%r.length])}.`,
+   pick(7),pick(8),
+   n(e[k%e.length])
+  ];
+ });
+ const ch=[
+  [`${t}, von ${au}.`,hook,`Für ${h} beginnt alles an einem stillen Abend in ${p}.`,'Was zunächst wie eine Kleinigkeit wirkt, lässt bald niemanden mehr los.',o[i%ol],o[(i+11)%ol]],
+  ...mid,
+  [s[2],o[(i+23)%ol],`Als ${h} viel später durch ${p} geht, sieht alles ein wenig anders aus.`,o[(i+37)%ol],`Ende der Geschichte: ${t}.`]
+ ];
+ return{id:i,t,a:au,gi,hook,ch,min:Math.max(8,Math.round(ch.flat().join(' ').split(' ').length/130))};
 }
 const B=G.flatMap((g,gi)=>g[3].split('\n').map((l,j)=>mk(l,gi,gi*10+j,VN[j]+' '+NN[(j+gi*3)%10]))).concat(NEU.map((l,gi)=>mk(l,gi,100+gi,l.split('|')[2])));
 let uid=0;const cover=b=>{const id='c'+(++uid),h=(b.id*137)%360;return`<svg class="cover" viewBox="0 0 88 120"><linearGradient id="${id}" gradientTransform="rotate(${b.id*47%90})"><stop stop-color="hsl(${h},70%,45%)"/><stop offset="1" stop-color="hsl(${(h+70)%360},65%,16%)"/></linearGradient><rect width="88" height="120" fill="url(#${id})"/><circle cx="${10+b.id*23%70}" cy="${10+b.id*31%100}" r="${24+b.id%5*7}" fill="#fff" opacity=".13"/><path transform="translate(20 36) scale(2)" d="${G[b.gi][1]}" fill="none" stroke="#fff" stroke-width="1.5"/></svg>`};
@@ -363,7 +394,7 @@ function voiceButtons(){
 }
 function profile(){
  const total=Object.values(S.days).reduce((a,b)=>a+b,0),n=S.done.length;
- $('#v2').innerHTML=`<h1>${esc(S.name)}</h1><div class="g panel"><p>Dabei seit <b>${new Date(S.firstOpenedDate+'T12:00').toLocaleDateString('de-DE')}</b></p><p>Gesamte Hörzeit: <b>${fmt(total)}</b></p><h2>${n}/${B.length} Hörbücher gehört</h2><div class="meter"><i style="width:${n/B.length*100}%"></i></div></div><h2>Vorlesestimme</h2><div class="two voices"></div><div class="pick" style="margin:8px 0"></div><button class="btn" id="test">Stimme testen</button><h2>Erinnerung</h2><button class="btn ${S.remind?'on':''}" id="remind" aria-pressed="${!!S.remind}">Alle 2 Stunden: ${S.remind?'an':'aus'}</button> <button class="btn" id="cal">In den Kalender eintragen</button><p class="mut">Die App erinnert nur, solange sie geöffnet ist (9 bis 21 Uhr). Der Kalender erinnert auch, wenn sie geschlossen ist.</p><h2>Daten</h2><button class="btn" id="reset">Alles zurücksetzen</button>`;
+ $('#v2').innerHTML=`<h1>${esc(S.name)}</h1><div class="g panel"><p>Dabei seit <b>${new Date(S.firstOpenedDate+'T12:00').toLocaleDateString('de-DE')}</b></p><p>Gesamte Hörzeit: <b>${fmt(total)}</b></p><h2>${n}/${B.length} Hörbücher gehört</h2><div class="meter"><i style="width:${n/B.length*100}%"></i></div></div><h2>Vorlesestimme</h2><div class="two voices"></div><div class="pick" style="margin:8px 0"></div><button class="btn" id="test">Stimme testen</button><h2>Erinnerung</h2><button class="btn ${S.remind?'on':''}" id="remind" aria-pressed="${!!S.remind}">Erinnerungen (2 Std. / Vorschläge 1 Std.): ${S.remind?'an':'aus'}</button> <button class="btn" id="cal">In den Kalender eintragen</button><p class="mut">Die App erinnert alle 2 Std. und schlägt alle 1 Std. ein Hörbuch vor, solange sie geöffnet ist (9 bis 21 Uhr). Der Kalender trägt beide Rhythmen ein.</p><h2>Daten</h2><button class="btn" id="reset">Alles zurücksetzen</button>`;
  voiceButtons();
 }
 const render=()=>[home,usage,profile][tab]();
@@ -426,23 +457,47 @@ setInterval(()=>{
  S.lastListen=Date.now();S.days[day()]=(S.days[day()]||0)+1;S.genre[cur.gi]=(S.genre[cur.gi]||0)+1;save();
 },1000);
 setInterval(()=>{if(playing&&tab&&scrollY<50)render()},15000);
-// Erinnerung alle 2 Stunden
-const GAP=72e5;
-function nudge(){
- S.lastRemind=Date.now();save();$('#toast').hidden=false;
- try{if(Notification.permission==='granted')new Notification('HörbücherDeluxe',{body:'Zeit, mal wieder etwas zu hören!',tag:'hd'})}catch(e){}
+// Benachrichtigungen: alle 2 Std. Erinnerung, alle 1 Std. Vorschlag
+const GAP_REMIND=72e5,GAP_SUGGEST=36e5;
+function pickSuggestion(){
+ const pool=B.filter(b=>!S.done.includes(b.id));
+ const list=pool.length?pool:B;
+ const idx=Math.floor((Date.now()/GAP_SUGGEST+Object.keys(S.genre||{}).length)%list.length);
+ return list[idx];
 }
-const due=()=>S.remind&&!playing&&Date.now()-Math.max(S.lastListen||0,S.lastRemind||0)>=GAP;
-setInterval(()=>{const h=new Date().getHours();if(due()&&h>=9&&h<21)nudge()},60000);
+function showToast(msg,tag,body){
+ $('#toast').textContent=msg;
+ $('#toast').hidden=false;
+ try{if(Notification.permission==='granted')new Notification('HörbücherDeluxe',{body:body||msg,tag})}catch(e){}
+}
+function nudge(){
+ S.lastRemind=Date.now();save();
+ showToast('Zeit für ein Hörbuch! Du hast mal wieder länger nichts gehört.','hd-remind','Zeit, mal wieder etwas zu hören!');
+}
+function suggest(){
+ S.lastSuggest=Date.now();save();
+ const b=pickSuggestion();
+ showToast(`Hörvorschlag: „${b.t}“ (${G[b.gi][0]}, ca. ${b.min} Min.)`,'hd-suggest',`${b.a} – ${b.hook}`);
+}
+const dueRemind=()=>S.remind&&!playing&&Date.now()-Math.max(S.lastListen||0,S.lastRemind||0)>=GAP_REMIND;
+const dueSuggest=()=>S.remind&&!playing&&Date.now()-Math.max(S.lastListen||0,S.lastSuggest||0)>=GAP_SUGGEST;
+setInterval(()=>{
+ const h=new Date().getHours();
+ if(h<9||h>=21)return;
+ if(dueRemind())nudge();
+ else if(dueSuggest())suggest();
+},60000);
 function calendar(){
- const d=day().replace(/-/g,''),ev=[9,11,13,15,17,19,21].map(x=>['BEGIN:VEVENT','UID:hd-'+x+'@hoerbuecherdeluxe','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T'+String(x).padStart(2,'0')+'0000','DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Zeit für ein Hörbuch','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Zeit für ein Hörbuch','TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n'));
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HoerbuecherDeluxe//DE',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='hoerbuch-erinnerung.ics';a.click();
+ const d=day().replace(/-/g,'');
+ const remEv=[9,11,13,15,17,19,21].map(x=>['BEGIN:VEVENT','UID:hd-rem-'+x+'@hoerbuecherdeluxe','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T'+String(x).padStart(2,'0')+'0000','DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Zeit für ein Hörbuch','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Zeit, mal wieder etwas zu hören!','TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n'));
+ const sugEv=[10,12,14,16,18,20].map(x=>{const b=B[(x*7)%B.length];return['BEGIN:VEVENT','UID:hd-sug-'+x+'@hoerbuecherdeluxe','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T'+String(x).padStart(2,'0')+'0000','DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Hörvorschlag: '+b.t,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+b.a+' – '+b.hook,'TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n')});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HoerbuecherDeluxe//DE',...remEv,...sugEv,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='hoerbuch-erinnerung.ics';a.click();
 }
 // Klicks
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.id==='toast')t.hidden=true;
- if(t.id==='remind'){S.remind=!S.remind;S.lastRemind=Date.now();save();try{if(S.remind)Notification.requestPermission()}catch(e){}profile()}
+ if(t.id==='remind'){S.remind=!S.remind;const now=Date.now();S.lastRemind=now;S.lastSuggest=now;save();try{if(S.remind)Notification.requestPermission()}catch(e){}profile()}
  if(t.id==='cal')calendar();
  if(t.dataset.id)open(+t.dataset.id);
  if(t.dataset.f){filter=+t.dataset.f;home()}
@@ -458,7 +513,7 @@ $('#go').onclick=()=>{const n=$('#name').value.trim();if(!n){$('#name').placehol
 if(/Chrome\//.test(navigator.userAgent))document.documentElement.classList.add('lg');
 for(let i=0;i<70;i++){const x=document.createElement('b');x.style.cssText=`left:${i*61.8%100}%;top:${i*37.3%100}%;opacity:${.2+i%5/8}`;$('#sky').append(x)}
 if(TTS){TTS.getVoices();TTS.onvoiceschanged=voiceButtons}
-if(isNew){$('#onb').hidden=false;voiceButtons()}else if(due())nudge();
+if(isNew){$('#onb').hidden=false;voiceButtons()}else if(dueRemind())nudge();else if(dueSuggest())suggest();
 home();
 </script>
 </body>
