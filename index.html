@@ -60,6 +60,7 @@ nav svg{display:block;margin:0 auto;width:20px;height:20px}
 #onb{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:16px;background:rgba(4,7,14,.6);overflow:auto}
 #onb .panel{width:min(440px,100%);display:grid;gap:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#toast{position:fixed;z-index:8;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;margin:auto;max-width:440px;padding:14px;border-radius:18px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -70,6 +71,7 @@ nav svg{display:block;margin:0 auto;width:20px;height:20px}
 <filter id="liquid-drop" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="1" seed="3" result="n"/><feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter>
 </svg>
 <div id="sky"><i style="--c:#1d4ed866;left:-30vmax;top:-20vmax"></i><i style="--c:#4338ca55;right:-40vmax;top:20vh;animation-duration:34s"></i><i style="--c:#0ea5e944;left:-10vmax;bottom:-30vmax;animation-duration:42s"></i></div>
+<button id="toast" class="g" hidden>Zeit für ein Hörbuch! Du hast länger nichts gehört.</button>
 <main>
 <section id="v0">
 <h1>HörbücherDeluxe</h1>
@@ -234,20 +236,132 @@ Die Rabenbibliothek|Jede Nacht fehlt ein weiteres Buch.
 Winterkönigs Erbe|Ein Frostzeichen erscheint auf einer Kinderhand.`]];
 const H='Kim,Alex,Toni,Robin,Sascha,Mika,Jona,Charlie,Luca,Nika'.split(','),P='Bremen,Husum,Lindau,Görlitz,Passau,Wismar,Goslar,Trier,Jena,Emden'.split(',');
 const VN='Anna,Bernd,Clara,David,Eva,Felix,Greta,Henrik,Ida,Jakob'.split(','),NN='Albrecht,Brandt,Conradi,Dorn,Ehlers,Falk,Grimm,Hagedorn,Imhof,Jansen'.split(',');
-const B=G.flatMap((g,gi)=>g[3].split('\n').map((l,j)=>{
- const i=gi*10+j,[t,hook]=l.split('|'),a=VN[j]+' '+NN[(j+gi*3)%10],h=H[(i*3+gi)%10],p=P[(i*7+gi)%10],s=g[2];
- const mid=[[`Am nächsten Morgen kehrt ${h} an den Ort zurück, an dem alles begann.`,s[0],'Ein kleines Zeichen, das gestern noch niemand bemerkt hat, weist die Richtung.',`${h} notiert jede Einzelheit und beschließt, nicht aufzugeben.`],
- [`In einem Gasthaus am Rand von ${p} erzählt eine alte Bekannte, was sie weiß.`,s[1],'Draußen beginnt es zu regnen, während die Stunden vergehen.',`Zum ersten Mal zweifelt ${h}, ob der eingeschlagene Weg der richtige ist.`],
- ['Die Nacht bringt wenig Schlaf und viele Gedanken.',`Doch gegen Morgen erkennt ${h} den entscheidenden Zusammenhang.`,'Jetzt bleibt nur noch ein Schritt, und der verlangt Mut.']];
- const ch=[[`${t}, von ${a}.`,hook,`Für ${h} beginnt alles an einem stillen Abend in ${p}.`,'Was zunächst wie eine Kleinigkeit wirkt, lässt bald niemanden mehr los.'],...mid.slice(0,1+(i%3)),[s[2],`Als ${h} viel später durch ${p} geht, sieht alles ein wenig anders aus.`,`Ende der Geschichte: ${t}.`]];
- return{id:i,t,a,gi,hook,ch,min:Math.max(1,Math.round(ch.flat().join(' ').split(' ').length/140))};
-}));
+const NEU=`Der Tote im Kirschgarten|Bei der Ernte findet sich ein fremder Ehering.|Karla Winter
+Puls Null|Eine Sportuhr sendet weiter, obwohl niemand sie trägt.|Lars Vogt
+Die Brunnenmeisterin|Das Wasser einer ganzen Stadt wird plötzlich knapp.|Marta Kühn
+Der Schuster von nebenan|Ein Handwerker blickt auf fünfzig Jahre Werkbank zurück.|Nils Sommer
+Der Regenschirm des Professors|Eine Verwechslung bringt zwei Häuser durcheinander.|Olga Berger
+Das Rätsel der Glühwürmchen|Tausende Lichter blinken plötzlich im Gleichtakt.|Paul Richter
+Die Schleuse am Ende der Welt|Ein Kanu erreicht ein Tor, das niemand bedient.|Rosa Lindner
+Samstags um zehn|Zwei Fremde teilen sich jede Woche dieselbe Parkbank.|Sven Haas
+Planet der langen Schatten|Eine Sonde findet Fußspuren, wo niemand sein dürfte.|Tina Marx
+Die Glocke unter dem See|Bei Vollmond läutet es aus der Tiefe.|Uwe Stein
+Die Flöte im Moor|Aus dem Nebel klingt jeden Abend dieselbe Melodie.|Anja Reuter
+Sieben Sekunden|Eine Aufnahme bricht an genau derselben Stelle ab.|Boris Thal
+Das Fenster im Zug|Eine Frau sieht sich selbst am Bahnsteig stehen.|Carla Neumann
+Der Wächter der Uhr|Die Turmuhr wird seit dreißig Jahren nicht mehr gestellt.|Deniz Arslan
+Papierboote|Jeden Morgen liegt ein gefaltetes Boot auf der Fensterbank.|Elisabeth Kraus
+Die letzte Fähre|Ein Fahrgast steigt ein und wird nie wieder gesehen.|Frank Osterloh
+Stromausfall|Als das Licht zurückkommt, steht ein Stuhl anders.|Greta Lindqvist
+Die Stimme im Aufzug|Zwischen zwei Stockwerken sagt jemand etwas.|Henrik Bahl
+Das Haus ohne Nummer|Ein Briefträger findet eine Adresse, die es nicht gibt.|Iris Falkenberg
+Nachtschicht im Archiv|Ein Band fehlt, doch die Lücke ist verzeichnet.|Jonas Wieland`.split('\n');
+// Bausteine für die Kapitel
+const T=['Am nächsten Morgen','Gegen Mittag','Am Nachmittag','Kurz vor Sonnenuntergang','Am späten Abend','Mitten in der Nacht','Zwei Tage später','Am Wochenende','Eine Woche darauf','Ein paar Tage danach','Kurz vor Monatsende','Als der Regen endlich nachlässt','An einem stillen Dienstag','Wieder einmal am frühen Morgen','Spät in der Nacht','Ganz früh, noch vor dem Weckruf'];
+const A=['geht {h} noch einmal an den Ort, an dem alles begann','spricht {h} mit jemandem, der mehr weiß, als er zugibt','sortiert {h} alle Hinweise auf einem großen Blatt Papier','folgt {h} einer Spur, die bisher niemand ernst genommen hat','sitzt {h} lange schweigend da und denkt nach','findet {h} eine Notiz in einer unbekannten Handschrift','bittet {h} eine alte Freundin um Rat','macht sich {h} ganz allein auf den Weg','entdeckt {h} etwas, das vorher niemandem aufgefallen war','beginnt {h} noch einmal ganz von vorn','trägt {h} alles zusammen, was bisher gesagt wurde','lässt {h} die letzten Tage noch einmal Revue passieren','sucht {h} das Gespräch mit einem alten Bekannten','prüft {h} eine Behauptung, die zu gut klingt, um wahr zu sein','kehrt {h} an den Anfang der Geschichte zurück','schreibt {h} drei Fragen auf, die noch offen sind'];
+const O=`Die Luft ist kühl und riecht nach Regen.
+Irgendwo in der Ferne schlägt eine Uhr.
+Ein schmaler Streifen Licht fällt auf den Boden.
+Auf dem Tisch steht eine Tasse, die längst kalt geworden ist.
+Draußen zieht langsam der Nebel auf.
+Niemand sagt ein Wort, und gerade das fällt auf.
+Eine Tür knarrt, obwohl kein Wind zu spüren ist.
+Die Stunden vergehen langsamer als sonst.
+Jemand hat hier erst vor kurzem aufgeräumt.
+Ein alter Kalender zeigt noch immer denselben Tag.
+Die Stimmen nebenan werden plötzlich leiser.
+Am Fenster läuft ein Tropfen in Schlangenlinien hinab.
+Es ist eine dieser Stillen, in denen man den eigenen Atem hört.
+Ein Foto an der Wand hängt ein wenig schief.
+Der Weg ist länger, als er von weitem aussah.
+Hinter einer unscheinbaren Kleinigkeit steckt offenbar mehr.
+Der Himmel färbt sich erst grau und dann tiefblau.
+Ein vertrauter Geruch weckt eine lange vergessene Erinnerung.
+Auf den ersten Blick wirkt alles völlig gewöhnlich.
+Doch eine Sache passt einfach nicht ins Bild.
+Eine Lampe flackert kurz und brennt dann ruhig weiter.
+In einer Schublade liegt ein Zettel mit drei Zahlen.
+Die Schritte hallen lauter, als es angenehm wäre.
+Für einen Augenblick scheint die Zeit stillzustehen.
+Ein Hund bellt zweimal und verstummt wieder.
+Das Papier ist an den Rändern schon ganz gelb.
+Von irgendwoher kommt der Duft von frischem Brot.
+Die Schatten werden länger und die Fragen größer.
+Zwischen zwei Buchseiten steckt eine gepresste Blume.
+Ein kalter Luftzug streift den Nacken.
+Alles wartet, als müsste gleich etwas geschehen.
+Und dann ist da wieder dieses leise Geräusch.
+Die Straße liegt verlassen da.
+Ein Fensterladen klappert in gleichmäßigem Takt.
+Auf der Treppe liegt ein einzelner Handschuh.
+Der Wind trägt Gesprächsfetzen herüber.
+Eine Katze beobachtet alles von der Mauer aus.
+Der Boden knirscht bei jeder Bewegung.
+Im Hintergrund summt es kaum hörbar.
+Jemand hat eine Kerze brennen lassen.
+Der erste Eindruck hält nicht lange stand.
+Eine Karte an der Wand ist voller kleiner Markierungen.
+Die Kälte kriecht langsam in die Finger.
+Ein Name fällt, der vorher nie erwähnt wurde.
+Das Licht verändert jede Farbe im Raum.
+Am Horizont braut sich etwas zusammen.
+Ein alter Schlüssel liegt griffbereit, als hätte ihn jemand vergessen.
+Die Erinnerung kommt in kleinen Stücken zurück.
+Nichts davon lässt sich auf die Schnelle erklären.
+Ein Lachen von nebenan bricht kurz die Spannung.
+Die Tinte auf dem Blatt ist noch nicht ganz trocken.
+Manchmal sagt eine Pause mehr als jeder Satz.
+Der Geruch von nassem Holz liegt in der Luft.
+Ein Blick auf die Uhr zeigt, wie spät es geworden ist.
+Die Ruhe fühlt sich trügerisch an.
+Eine Kleinigkeit am Rand verlangt nach Aufmerksamkeit.
+Alles deutet darauf hin, dass jemand gewartet hat.
+Langsam ordnen sich die Gedanken.
+Ein Stuhl steht so, als wäre gerade jemand aufgestanden.
+Das Schweigen dauert einen Moment zu lange.
+Draußen gehen nach und nach die Lichter an.
+Selbst die vertrauten Dinge wirken auf einmal fremd.
+Ein Funke Hoffnung macht sich bemerkbar.
+Der nächste Schritt will gut überlegt sein.
+Ein Schatten bewegt sich am Ende des Gangs.
+Die Uhr über der Tür geht zwei Minuten nach.
+Etwas an dieser Geschichte stimmt von Anfang an nicht.
+Auf dem Boden liegt ein halb zerknüllter Brief.
+Hinter dem Vorhang bewegt sich nichts, und doch wirkt alles unruhig.
+Ein leises Klicken ist zu hören, dann Stille.
+Von draußen dringt das Geräusch eines vorbeifahrenden Wagens herein.
+Die Antwort liegt vielleicht in einer Kleinigkeit verborgen.
+Man merkt, dass hier jemand mitgedacht hat.
+Ein tiefer Atemzug, dann geht es weiter.
+Der Raum wirkt größer, als er sein dürfte.
+Nichts ist so, wie es beim ersten Blick schien.`.split('\n');
+const D=['„Du solltest vorsichtig sein“, sagt eine leise Stimme.','„Ich habe das schon einmal erlebt“, meint ein alter Mann.','„Warum fragst du erst jetzt?“, lautet die knappe Antwort.','„Manches bleibt besser verborgen“, warnt die Nachbarin.','„Wenn du Hilfe brauchst, bin ich da“, verspricht ein Freund.','„Das kann kein Zufall sein“, murmelt {h}.','„Schau genauer hin“, rät jemand im Vorbeigehen.','„Die Wahrheit ist einfacher, als du denkst“, heißt es geheimnisvoll.','„Ich sage nur, was ich gesehen habe“, beteuert der Zeuge.','„Morgen wirst du es verstehen“, sagt die alte Dame und lächelt.','„Hast du das wirklich selbst gesehen?“, fragt {h} zurück.','„Es gab da noch eine Kleinigkeit“, gibt der Nachbar zu.','„Wir sollten es aufschreiben, bevor wir es vergessen“, schlägt jemand vor.','„Ich habe gewartet, dass du fragst“, sagt die Frau am Fenster.','„Nicht alles, was fehlt, ist verloren“, meint der alte Lehrer.','„Komm morgen wieder, dann weiß ich vielleicht mehr“, heißt es zum Abschied.'];
+const E=['{h} spürt, dass es jetzt kein Zurück mehr gibt.','Noch fehlt ein Stück, aber das Bild wird langsam klarer.','{h} atmet tief durch und macht weiter.','Vielleicht lag die Antwort die ganze Zeit ganz nah.','Zum ersten Mal wächst ein leiser Zweifel.','{h} beschließt, niemandem vorschnell zu vertrauen.','Ein Gedanke lässt sich einfach nicht mehr abschütteln.','Geduld, denkt {h}, ist jetzt das Wichtigste.','Diese Begegnung wird noch wichtig werden.','Erst viel später zeigt sich, was das bedeutet hat.','{h} merkt, dass die Frage wichtiger ist als die Antwort.','Ein kleiner Hinweis genügt, um die Richtung zu ändern.','Nichts bleibt hier ohne Grund.','{h} geht langsam weiter und hört genau hin.','Der Tag neigt sich, doch die Suche geht weiter.','Morgen wird vieles anders aussehen.'];
+const A2=['prüft {h} jede Aussage ein zweites Mal','schreibt {h} alles sorgfältig auf','sieht sich {h} in Ruhe die Umgebung an','stellt {h} eine Frage, mit der niemand gerechnet hat','vergleicht {h} das Gesehene mit früheren Hinweisen','gönnt sich {h} eine kurze Pause bei einem heißen Tee','kehrt {h} um und schaut ein zweites Mal hin','fasst {h} neuen Mut und geht weiter','überlegt {h} sich jeden Schritt ganz genau','lässt {h} nichts außer Acht'];
+const R=['{h} nickt langsam und hakt noch einmal nach.','{h} überlegt lange, bevor eine Antwort kommt.','Darauf weiß {h} zunächst nichts zu erwidern.','{h} bedankt sich und merkt sich jedes Wort.','„Erzähl mir alles von Anfang an“, bittet {h}.','{h} hält dem Blick stand und bleibt ruhig.','„Und was verschweigst du mir noch?“, fragt {h}.','Diese Worte gehen {h} nicht mehr aus dem Kopf.','{h} notiert sich den Namen und die Uhrzeit.','Ein kurzer Blickwechsel sagt mehr als viele Worte.'];
+const mix=(a,n)=>a.map((x,k)=>[Math.abs(Math.sin(n*97+k*13.7)*1e4)%1,x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+function mk(l,gi,i,au){
+ const [t,hook]=l.split('|'),h=H[(i*3+gi)%10],p=P[(i*7+gi)%10],s=G[gi][2],a=mix(A,i+1),o=mix(O,i+2),d=mix(D,i+3),e=mix(E,i+4),b=mix(A2,i+5),q=mix(R,i+6),n=x=>x.replace('{h}',h);
+ const cap=t.length;
+ const count=12+((i*7+gi*3)%5); // 12–16 Mittelkapitel
+ const mid=T.slice(0,count).map((z,k)=>{
+   const base=6*k;
+   const extra=[o[base],o[base+1],...(k%2===0?[o[(base+2)%o.length]]:[])];
+   return [`${z} ${n(a[k%a.length])}.`,...extra,
+     ...(k===1?[s[0]]:k===Math.floor(count/2)?[s[1]]:[]),
+     n(d[k%d.length]),n(q[k%q.length]),o[(base+3)%o.length],o[(base+4)%o.length],
+     `Danach ${n(b[k%b.length])}.`,o[(base+5)%o.length],o[(base+6)%o.length],n(e[k%e.length])];
+ });
+ const ch=[[`${t}, von ${au}.`,hook,`Für ${h} beginnt alles an einem stillen Abend in ${p}.`,'Was zunächst wie eine Kleinigkeit wirkt, lässt bald niemanden mehr los.','Schon am ersten Tag zeigt sich, dass hier mehr dahintersteckt als gedacht.'],...mid,[s[2],`Als ${h} viel später durch ${p} geht, sieht alles ein wenig anders aus.`,`Und doch bleibt eine Frage offen, die ${h} so schnell nicht vergisst.`,`Ende der Geschichte: ${t}.`]];
+ return{id:i,t,a:au,gi,hook,ch,min:Math.round(ch.flat().join(' ').split(' ').length/130)};
+}
+const B=G.flatMap((g,gi)=>g[3].split('\n').map((l,j)=>mk(l,gi,gi*10+j,VN[j]+' '+NN[(j+gi*3)%10]))).concat(NEU.map((l,gi)=>mk(l,gi,100+gi,l.split('|')[2])));
 let uid=0;const cover=b=>{const id='c'+(++uid),h=(b.id*137)%360;return`<svg class="cover" viewBox="0 0 88 120"><linearGradient id="${id}" gradientTransform="rotate(${b.id*47%90})"><stop stop-color="hsl(${h},70%,45%)"/><stop offset="1" stop-color="hsl(${(h+70)%360},65%,16%)"/></linearGradient><rect width="88" height="120" fill="url(#${id})"/><circle cx="${10+b.id*23%70}" cy="${10+b.id*31%100}" r="${24+b.id%5*7}" fill="#fff" opacity=".13"/><path transform="translate(20 36) scale(2)" d="${G[b.gi][1]}" fill="none" stroke="#fff" stroke-width="1.5"/></svg>`};
 // Speicher
 const KEY='hoerbuecherDeluxe',day=(d=new Date())=>d.toLocaleDateString('sv');
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const fresh=()=>({name:'',voice:'m',firstOpenedDate:day(),days:{},prog:{},done:[],genre:{},rate:1});
+const fresh=()=>({name:'',voice:'m',firstOpenedDate:day(),days:{},prog:{},done:[],genre:{},rate:1,remind:false,lastRemind:0,lastSuggest:0});
 let isNew=!S;S=Object.assign(fresh(),S);
 // Ansichten
 let tab=0,filter=-1;
@@ -280,7 +394,7 @@ function voiceButtons(){
 }
 function profile(){
  const total=Object.values(S.days).reduce((a,b)=>a+b,0),n=S.done.length;
- $('#v2').innerHTML=`<h1>${esc(S.name)}</h1><div class="g panel"><p>Dabei seit <b>${new Date(S.firstOpenedDate+'T12:00').toLocaleDateString('de-DE')}</b></p><p>Gesamte Hörzeit: <b>${fmt(total)}</b></p><h2>${n}/100 Hörbücher gehört</h2><div class="meter"><i style="width:${n}%"></i></div></div><h2>Vorlesestimme</h2><div class="two voices"></div><div class="pick" style="margin:8px 0"></div><button class="btn" id="test">Stimme testen</button><h2>Daten</h2><button class="btn" id="reset">Alles zurücksetzen</button>`;
+ $('#v2').innerHTML=`<h1>${esc(S.name)}</h1><div class="g panel"><p>Dabei seit <b>${new Date(S.firstOpenedDate+'T12:00').toLocaleDateString('de-DE')}</b></p><p>Gesamte Hörzeit: <b>${fmt(total)}</b></p><h2>${n}/${B.length} Hörbücher gehört</h2><div class="meter"><i style="width:${n/B.length*100}%"></i></div></div><h2>Vorlesestimme</h2><div class="two voices"></div><div class="pick" style="margin:8px 0"></div><button class="btn" id="test">Stimme testen</button><h2>Erinnerung</h2><button class="btn ${S.remind?'on':''}" id="remind" aria-pressed="${!!S.remind}">Alle 2 Stunden: ${S.remind?'an':'aus'}</button> <button class="btn" id="cal">In den Kalender eintragen</button><p class="mut">Die App erinnert nur, solange sie geöffnet ist (9 bis 21 Uhr). Der Kalender erinnert auch, wenn sie geschlossen ist.</p><h2>Daten</h2><button class="btn" id="reset">Alles zurücksetzen</button>`;
  voiceButtons();
 }
 const render=()=>[home,usage,profile][tab]();
@@ -326,7 +440,7 @@ function update(){
 }
 async function play(){playing=true;update();say();try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function stop(){playing=false;run++;TTS&&TTS.cancel();lock&&lock.release();lock=null;update()}
-function open(id){stop();cur=B[id];[c,s]=S.prog[id]||[0,0];$('#player').hidden=false;play()}
+function open(id){stop();cur=B[id];[c,s]=S.prog[id]||[0,0];if(!cur.ch[c]||!cur.ch[c][s])c=s=0;$('#player').hidden=false;play()}
 const jump=n=>{c=Math.max(0,Math.min(cur.ch.length-1,n));s=0;update();if(playing)say()};
 $('#more').onclick=()=>$('#extra').hidden=!$('#extra').hidden;
 $('#play').onclick=()=>playing?stop():play();
@@ -340,12 +454,47 @@ $('#sleep').onchange=e=>sleepEnd=+e.target.value?Date.now()+e.target.value*6e4:0
 setInterval(()=>{
  if(sleepEnd&&Date.now()>=sleepEnd){sleepEnd=0;$('#sleep').value=0;stop()}
  if(!playing||!TTS.speaking)return;
- S.days[day()]=(S.days[day()]||0)+1;S.genre[cur.gi]=(S.genre[cur.gi]||0)+1;save();
+ S.lastListen=Date.now();S.days[day()]=(S.days[day()]||0)+1;S.genre[cur.gi]=(S.genre[cur.gi]||0)+1;save();
 },1000);
 setInterval(()=>{if(playing&&tab&&scrollY<50)render()},15000);
+// Erinnerung alle 2 Stunden
+const GAP=72e5;
+function nudge(){
+ S.lastRemind=Date.now();save();$('#toast').hidden=false;
+ try{if(Notification.permission==='granted')new Notification('HörbücherDeluxe',{body:'Zeit, mal wieder etwas zu hören!',tag:'hd'})}catch(e){}
+}
+const due=()=>S.remind&&!playing&&Date.now()-Math.max(S.lastListen||0,S.lastRemind||0)>=GAP;
+setInterval(()=>{const h=new Date().getHours();if(due()&&h>=9&&h<21)nudge()},60000);
+// NEU: Vorschlag jede Stunde
+const SGAP=36e5;
+function pickSuggest(){
+ const pool=B.filter(b=>!S.done.includes(b.id));
+ if(!pool.length)return null;
+ const i=Math.floor(Date.now()/SGAP)%pool.length;
+ return pool[i];
+}
+function suggest(){
+ const b=pickSuggest();if(!b)return;
+ S.lastSuggest=Date.now();save();
+ try{
+   if(Notification.permission==='granted'){
+     const n=new Notification('Vorschlag: '+b.t,{body:b.hook+' – ca. '+b.min+' Min.',tag:'hd-suggest'});
+     n.onclick=()=>{window.focus();open(b.id)};
+   }
+ }catch(e){}
+}
+const suggestDue=()=>Date.now()-(S.lastSuggest||0)>=SGAP;
+setInterval(()=>{const h=new Date().getHours();if(suggestDue()&&h>=9&&h<21&&!playing)suggest()},60000);
+function calendar(){
+ const d=day().replace(/-/g,''),ev=[9,11,13,15,17,19,21].map(x=>['BEGIN:VEVENT','UID:hd-'+x+'@hoerbuecherdeluxe','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T'+String(x).padStart(2,'0')+'0000','DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Zeit für ein Hörbuch','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Zeit für ein Hörbuch','TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n'));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HoerbuecherDeluxe//DE',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='hoerbuch-erinnerung.ics';a.click();
+}
 // Klicks
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
+ if(t.id==='toast')t.hidden=true;
+ if(t.id==='remind'){S.remind=!S.remind;S.lastRemind=Date.now();save();try{if(S.remind)Notification.requestPermission()}catch(e){}profile()}
+ if(t.id==='cal')calendar();
  if(t.dataset.id)open(+t.dataset.id);
  if(t.dataset.f){filter=+t.dataset.f;home()}
  if(t.dataset.v){S.voice=t.dataset.v;S.voiceName='';if(!isNew)save();voiceButtons();if(playing)say()}
@@ -360,7 +509,7 @@ $('#go').onclick=()=>{const n=$('#name').value.trim();if(!n){$('#name').placehol
 if(/Chrome\//.test(navigator.userAgent))document.documentElement.classList.add('lg');
 for(let i=0;i<70;i++){const x=document.createElement('b');x.style.cssText=`left:${i*61.8%100}%;top:${i*37.3%100}%;opacity:${.2+i%5/8}`;$('#sky').append(x)}
 if(TTS){TTS.getVoices();TTS.onvoiceschanged=voiceButtons}
-if(isNew){$('#onb').hidden=false;voiceButtons()}
+if(isNew){$('#onb').hidden=false;voiceButtons()}else if(due())nudge();
 home();
 </script>
 </body>
